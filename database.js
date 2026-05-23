@@ -1,22 +1,26 @@
-const sqlite3 = require('sqlite3').verbose();
+const Database = require('better-sqlite3');
 
-const db = new sqlite3.Database('./usuarios.db');
+const db = new Database('./usuarios.db');
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    rol TEXT DEFAULT 'usuario',
+    baneado INTEGER DEFAULT 0,
+    plan TEXT DEFAULT 'free',
+    plan_stripe_id TEXT
   )
 `);
 
-db.run(`ALTER TABLE usuarios ADD COLUMN rol TEXT DEFAULT 'usuario'`, () => {});
-db.run(`ALTER TABLE usuarios ADD COLUMN baneado INTEGER DEFAULT 0`, () => {});
-db.run(`ALTER TABLE usuarios ADD COLUMN plan TEXT DEFAULT 'free'`, () => {});
-db.run(`ALTER TABLE usuarios ADD COLUMN plan_stripe_id TEXT`, () => {});
+try { db.exec(`ALTER TABLE usuarios ADD COLUMN rol TEXT DEFAULT 'usuario'`); } catch(e) {}
+try { db.exec(`ALTER TABLE usuarios ADD COLUMN baneado INTEGER DEFAULT 0`); } catch(e) {}
+try { db.exec(`ALTER TABLE usuarios ADD COLUMN plan TEXT DEFAULT 'free'`); } catch(e) {}
+try { db.exec(`ALTER TABLE usuarios ADD COLUMN plan_stripe_id TEXT`); } catch(e) {}
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS pagos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id INTEGER,
@@ -30,7 +34,7 @@ db.run(`
   )
 `);
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS suscripciones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id INTEGER UNIQUE,
@@ -43,7 +47,7 @@ db.run(`
   )
 `);
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS cupones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     codigo TEXT UNIQUE NOT NULL,
@@ -56,12 +60,11 @@ db.run(`
   )
 `);
 
-// Cupones de ejemplo
-db.run(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('VERANO10', 10, 100)`);
-db.run(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('ELITE20', 20, 50)`);
-db.run(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('BIENVENIDO5', 5, 200)`);
+db.exec(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('VERANO10', 10, 100)`);
+db.exec(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('ELITE20', 20, 50)`);
+db.exec(`INSERT OR IGNORE INTO cupones (codigo, descuento, usos_max) VALUES ('BIENVENIDO5', 5, 200)`);
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     tipo TEXT NOT NULL,
@@ -70,7 +73,7 @@ db.run(`
   )
 `);
 
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS refresh_tokens (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id INTEGER UNIQUE,
@@ -79,9 +82,7 @@ db.run(`
   )
 `);
 
-module.exports = db;
-
-db.run(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS valoraciones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id INTEGER,
@@ -92,3 +93,73 @@ db.run(`
     fecha TEXT DEFAULT (datetime('now'))
   )
 `);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS yacht_imagenes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    yacht_id INTEGER,
+    url TEXT,
+    fecha TEXT DEFAULT (datetime('now'))
+  )
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS password_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER,
+    token TEXT UNIQUE,
+    expira TEXT,
+    usado INTEGER DEFAULT 0
+  )
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS mensajes_chat (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER,
+    usuario_nombre TEXT,
+    mensaje TEXT NOT NULL,
+    respuesta TEXT,
+    leido INTEGER DEFAULT 0,
+    fecha TEXT DEFAULT (datetime('now'))
+  )
+`);
+
+// Wrapper para compatibilidad con el código existente (callbacks → sync)
+const dbWrapper = {
+  run: (sql, params, callback) => {
+    try {
+      if (typeof params === 'function') { callback = params; params = []; }
+      const stmt = db.prepare(sql);
+      const result = params ? stmt.run(params) : stmt.run();
+      if (callback) callback.call({ lastID: result.lastInsertRowid, changes: result.changes }, null);
+    } catch(e) {
+      if (callback) callback.call({}, e);
+    }
+  },
+  get: (sql, params, callback) => {
+    try {
+      if (typeof params === 'function') { callback = params; params = []; }
+      const stmt = db.prepare(sql);
+      const row = params ? stmt.get(params) : stmt.get();
+      if (callback) callback(null, row);
+    } catch(e) {
+      if (callback) callback(e, null);
+    }
+  },
+  all: (sql, params, callback) => {
+    try {
+      if (typeof params === 'function') { callback = params; params = []; }
+      const stmt = db.prepare(sql);
+      const rows = params ? stmt.all(params) : stmt.all();
+      if (callback) callback(null, rows);
+    } catch(e) {
+      if (callback) callback(e, []);
+    }
+  },
+  exec: (sql) => {
+    try { db.exec(sql); } catch(e) {}
+  }
+};
+
+module.exports = dbWrapper;
