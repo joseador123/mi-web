@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAUTICA ELITE — Yates de Lujo</title>
+  <meta name="description" content="Explora la flota de yates de lujo de Náutica Elite. Reserva superyates, veleros y catamaranes en el Mediterráneo.">
+  <meta property="og:title" content="NÁUTICA ELITE — Nuestra Flota">
+  <meta property="og:description" content="16 yates de lujo disponibles. Reserva online con Stripe.">
+  <meta property="og:image" content="/yacht1.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0a0f1e;--navy2:#0f172a;--navy3:#1e293b;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#f5e1a4;--white:#f8f7f4;--muted:#94a3b8;--teal:#0ea5e9;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.08);--border:rgba(201,168,76,0.2);}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+    .cursor{width:12px;height:12px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:difference}
+    .cursor-ring{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:difference}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 60px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(10,15,30,0.95),transparent);backdrop-filter:blur(2px)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;letter-spacing:0.08em;color:var(--gold)}
+    .nav-logo span{color:var(--white);font-style:italic}
+    .nav-links{display:flex;gap:40px;align-items:center}
+    .nav-links a{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+    .nav-links a:hover{color:var(--gold)}
+    .hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(14,165,233,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(201,168,76,0.06) 0%,transparent 50%),linear-gradient(160deg,#0a0f1e 0%,#0d1a2e 50%,#071219 100%)}
+    .hero-waves{position:absolute;bottom:0;left:0;right:0;height:40%;overflow:hidden}
+    .wave{position:absolute;bottom:0;width:200%;height:100%}
+    .wave svg{width:100%;height:100%}
+    .wave1{animation:waveMove 8s ease-in-out infinite;opacity:0.15}
+    .wave2{animation:waveMove 12s ease-in-out infinite reverse;opacity:0.08;animation-delay:-4s}
+    @keyframes waveMove{0%,100%{transform:translateX(0)}50%{transform:translateX(-25%)}}
+    .particles{position:absolute;inset:0;pointer-events:none}
+    .particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;animation:float var(--dur) ease-in-out infinite;animation-delay:var(--delay);opacity:0}
+    @keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}20%{opacity:0.6}80%{opacity:0.3}100%{transform:translateY(-120px) translateX(30px);opacity:0}}
+    .hero-content{position:relative;padding:0 60px;max-width:720px;z-index:2}
+    .hero-eyebrow{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp 0.8s ease forwards 0.3s}
+    .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,7vw,96px);font-weight:900;line-height:0.95;margin-bottom:32px;opacity:0;animation:fadeUp 0.9s ease forwards 0.5s}
+    .hero-title em{font-style:italic;color:var(--gold);display:block}
+    .hero-sub{font-size:17px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:48px;font-weight:300;opacity:0;animation:fadeUp 0.9s ease forwards 0.7s}
+    .hero-cta{display:flex;gap:16px;opacity:0;animation:fadeUp 0.9s ease forwards 0.9s}
+    .btn-primary{padding:16px 36px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+    .btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.3)}
+    .btn-outline{padding:16px 36px;background:transparent;color:var(--white);font-size:13px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+    .hero-stats{position:absolute;right:60px;bottom:120px;display:flex;flex-direction:column;gap:32px;opacity:0;animation:fadeIn 1s ease forwards 1.2s}
+    .stat{text-align:right}
+    .stat-number{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--gold);line-height:1}
+    .stat-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+    .scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s ease forwards 1.5s}
+    .scroll-hint span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+    .scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite}
+    @keyframes scrollLine{0%,100%{transform:scaleY(1);transform-origin:top}50%{transform:scaleY(0.5);transform-origin:top}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .dashboard{padding:120px 60px;background:var(--navy2);position:relative}
+    .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px}
+    .section-eyebrow{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+    .section-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,56px);font-weight:700;line-height:1.1}
+    .section-title em{font-style:italic;color:var(--gold)}
+    .filters{display:flex;gap:16px;flex-wrap:wrap}
+    .filter-select{padding:12px 20px;background:var(--glass2);border:1px solid var(--border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;outline:none;transition:all 0.3s;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px}
+    .filter-select:hover,.filter-select:focus{border-color:var(--gold)}
+    .filter-select option{background:var(--navy2)}
+    .search-box{flex:1;min-width:200px;padding:12px 20px;background:var(--glass2);border:1px solid var(--border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:all 0.3s}
+    .search-box::placeholder{color:var(--muted)}
+    .search-box:focus{border-color:var(--gold)}
+    .results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+    .results-count{font-size:13px;color:var(--muted)}
+    .results-count strong{color:var(--gold)}
+    .yacht-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px}
+    .yacht-card{background:var(--glass);border:1px solid var(--border);overflow:hidden;transition:all 0.4s cubic-bezier(0.23,1,0.32,1);position:relative;cursor:pointer}
+    .yacht-card:hover{transform:translateY(-8px);border-color:rgba(201,168,76,0.5);box-shadow:0 24px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(201,168,76,0.15)}
+    .card-visual{height:220px;position:relative;overflow:hidden}
+    .card-badge{position:absolute;top:16px;left:16px;padding:5px 12px;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;z-index:2}
+    .card-rating{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;background:rgba(10,15,30,0.8);padding:6px 12px;font-size:12px;font-weight:500;z-index:2;backdrop-filter:blur(4px)}
+    .star{color:var(--gold)}
+    .card-body{padding:24px}
+    .card-type{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .card-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:12px;transition:color 0.3s}
+    .yacht-card:hover .card-name{color:var(--gold)}
+    .card-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-meta{display:flex;gap:20px;margin-bottom:20px}
+    .meta-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+    .meta-icon{font-size:14px}
+    .card-amenities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+    .amenity-tag{padding:4px 10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);font-size:10px;letter-spacing:0.08em;color:var(--gold3)}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border)}
+    .card-price{display:flex;flex-direction:column}
+    .price-amount{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)}
+    .price-unit{font-size:11px;color:var(--muted)}
+    .btn-book{padding:12px 24px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+    .btn-book:hover{background:var(--gold);color:var(--navy)}
+    .modal-overlay{position:fixed;inset:0;background:rgba(5,10,20,0.92);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:40px}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--navy2);border:1px solid var(--border);max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn 0.4s cubic-bezier(0.23,1,0.32,1)}
+    @keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .modal-close{position:absolute;top:20px;right:20px;width:36px;height:36px;background:var(--glass2);border:1px solid var(--border);color:var(--white);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;z-index:2}
+    .modal-close:hover{background:var(--gold);color:var(--navy)}
+    .modal-visual{height:260px;position:relative;overflow:hidden}
+    .modal-body{padding:36px}
+    .modal-type{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+    .modal-name{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:8px}
+    .modal-location{font-size:13px;color:var(--muted);margin-bottom:20px}
+    .modal-desc{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+    .modal-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+    .spec-item{background:var(--glass);border:1px solid var(--border);padding:16px;text-align:center}
+    .spec-val{font-size:20px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif}
+    .spec-key{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-top:4px}
+    .modal-amenities{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+    .booking-form{border-top:1px solid var(--border);padding-top:28px}
+    .booking-title{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:20px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    .form-group{display:flex;flex-direction:column;gap:8px}
+    .form-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+    .form-input{padding:12px 16px;background:var(--glass);border:1px solid var(--border);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:all 0.3s}
+    .form-input:focus{border-color:var(--gold)}
+    .price-summary{background:var(--glass);border:1px solid var(--border);padding:20px;margin-bottom:20px}
+    .price-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+    .price-total{display:flex;justify-content:space-between;font-size:18px;color:var(--gold);font-weight:700;padding-top:12px;border-top:1px solid var(--border);margin-top:12px;font-family:'Playfair Display',serif}
+    .btn-confirm{width:100%;padding:18px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s}
+    .btn-confirm:hover{background:var(--gold2);box-shadow:0 8px 30px rgba(201,168,76,0.3)}
+    .success-overlay{position:fixed;inset:0;background:rgba(5,10,20,0.95);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;backdrop-filter:blur(12px)}
+    .success-overlay.active{display:flex}
+    .success-icon{font-size:80px;margin-bottom:24px;animation:bounceIn 0.6s ease}
+    @keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+    .success-title{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--gold);margin-bottom:16px}
+    .success-id{font-size:13px;color:var(--muted);letter-spacing:0.15em;margin-bottom:12px}
+    .success-info{font-size:15px;color:var(--muted);max-width:400px;margin:0 auto 32px;line-height:1.6}
+    ::-webkit-scrollbar{width:4px}
+    footer{background:var(--navy);border-top:1px solid var(--border);padding:60px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gold);margin-bottom:16px}
+    .footer-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:300px}
+    .footer-col-title{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+    .footer-links{display:flex;flex-direction:column;gap:12px}
+    .footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.3s}
+    .footer-links a:hover{color:var(--white)}
+    .footer-bottom{padding:24px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+    .no-results{grid-column:1/-1;text-align:center;padding:80px;color:var(--muted)}
+    .no-results-icon{font-size:48px;margin-bottom:16px}
+    .no-results-text{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);margin-bottom:8px}
+    ::-webkit-scrollbar-track{background:var(--navy)}
+    ::-webkit-scrollbar-thumb{background:var(--gold)}
+    .calendario{margin-bottom:20px}
+    .cal-titulo{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .cal-mes{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold)}
+    .cal-btn{background:var(--glass2);border:1px solid var(--border);color:var(--muted);width:28px;height:28px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+    .cal-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+    .cal-dia-nombre{font-size:10px;text-align:center;color:var(--muted);padding:4px 0;letter-spacing:1px}
+    .cal-dia{font-size:12px;text-align:center;padding:6px 4px;cursor:pointer;border-radius:4px;transition:all 0.2s;border:1px solid transparent}
+    .cal-dia:hover:not(.ocupado):not(.pasado){background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold)}
+    .cal-dia.ocupado{background:rgba(201,68,68,0.12);color:#c94444;cursor:not-allowed;text-decoration:line-through}
+    .cal-dia.disponible{color:var(--white)}
+    .cal-dia.seleccionado{background:var(--gold);color:var(--navy);font-weight:700}
+    .cal-dia.pasado{color:#2a3455;cursor:not-allowed}
+    .cal-dia.hoy{border-color:rgba(201,168,76,0.4);color:var(--gold)}
+    .cal-dia.vacio{cursor:default}
+    .cal-leyenda{display:flex;gap:16px;margin-top:10px;font-size:11px;color:var(--muted)}
+    .cal-leyenda-item{display:flex;align-items:center;gap:6px}
+    .cal-dot{width:10px;height:10px;border-radius:2px}
+    .disponibilidad-msg{padding:8px 12px;border-radius:6px;font-size:12px;margin-top:8px;display:none}
+    .disponibilidad-msg.ok{background:rgba(42,138,90,0.15);color:#2a8a5a;border:1px solid rgba(42,138,90,0.3)}
+    .disponibilidad-msg.err{background:rgba(201,68,68,0.15);color:#c94444;border:1px solid rgba(201,68,68,0.3)}
+    .scroll-hidden{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .scroll-hidden.visible{opacity:1;transform:translateY(0)}
+    .scroll-hidden-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .scroll-hidden-left.visible{opacity:1;transform:translateX(0)}
+    .scroll-hidden-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .scroll-hidden-right.visible{opacity:1;transform:translateX(0)}
+    .scroll-hidden-scale{opacity:0;transform:scale(0.92);transition:opacity 0.6s ease,transform 0.6s ease}
+    .scroll-hidden-scale.visible{opacity:1;transform:scale(1)}
+    .skeleton-card{background:var(--glass);border:1px solid var(--border);overflow:hidden;position:relative}
+    .skeleton-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.04) 50%,transparent 100%);animation:shimmer 1.5s infinite;transform:translateX(-100%)}
+    @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    .sk-img{background:rgba(255,255,255,0.06);height:220px;width:100%}
+    .sk-body{padding:24px}
+    .sk-line{background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:12px}
+    .sk-title{height:28px;width:65%}
+    .sk-text{height:13px;width:90%}
+    .sk-text2{height:13px;width:55%}
+    .sk-meta{display:flex;gap:16px;margin:16px 0}
+    .sk-meta-item{height:13px;width:80px;background:rgba(255,255,255,0.06);border-radius:4px}
+    .sk-footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border);margin-top:8px}
+    .sk-price{height:32px;width:100px;background:rgba(255,255,255,0.06);border-radius:4px}
+    .sk-btn{height:44px;width:100px;background:rgba(201,168,76,0.08);border-radius:4px}
+    /* CHAT */
+    #chat-messages::-webkit-scrollbar{width:3px}
+    #chat-messages::-webkit-scrollbar-track{background:transparent}
+    #chat-messages::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.3);border-radius:2px}
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav>
+    <div class="nav-logo">NAUTICA <span>Elite</span></div>
+    <div class="nav-links">
+      <a href="#dashboard">Flota</a>
+      <a href="#" onclick="abrirReservaRapida();return false;">Reservar</a>
+      <a href="#contacto">Contacto</a>
+      <a href="/planes" style="color:var(--gold);border:1px solid var(--gold);padding:6px 14px;font-size:11px">✦ Planes</a>
+      <a href="/admin" id="nav-admin" style="display:none;color:var(--gold);border:1px solid var(--gold);padding:6px 14px;font-size:11px">Panel Admin</a>
+      <a href="/perfil" id="nav-perfil" style="display:none">Mi cuenta</a>
+      <a href="/logout" id="nav-logout" style="display:none;color:#c94444">Salir</a>
+    </div>
+  </nav>
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-waves">
+      <div class="wave wave1"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#0ea5e9" d="M0,160L48,144C96,128,192,96,288,101.3C384,107,480,149,576,165.3C672,181,768,171,864,149.3C960,128,1056,96,1152,85.3C1248,75,1344,85,1392,90.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg></div>
+      <div class="wave wave2"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#c9a84c" d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,213.3C840,203,960,149,1080,138.7C1200,128,1320,160,1380,176L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"/></svg></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Experiencias náuticas exclusivas</div>
+      <h1 class="hero-title">Navega<br>en <em>Primera</em><br>Clase</h1>
+      <p class="hero-sub">La flota de yates de lujo más exclusiva del Mediterráneo. Desde lanchas deportivas hasta superyates de 58 metros. Tu aventura en el mar comienza aquí.</p>
+      <div class="hero-cta">
+        <a href="#dashboard" class="btn-primary">Ver la flota</a>
+        <a href="#contacto" class="btn-outline">Contactar</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-number" data-count="16">0</div><div class="stat-label">Yates disponibles</div></div>
+      <div class="stat"><div class="stat-number" data-count="2400">0</div><div class="stat-label">Travesías realizadas</div></div>
+      <div class="stat"><div class="stat-number" data-count="98">0</div><div class="stat-label">% Satisfacción</div></div>
+    </div>
+    <div class="scroll-hint"><span>Explorar</span><div class="scroll-line"></div></div>
+  </section>
+  <section class="dashboard" id="dashboard">
+    <div class="section-header">
+      <div class="scroll-hidden-left">
+        <div class="section-eyebrow">Nuestra flota exclusiva</div>
+        <h2 class="section-title">Encuentra tu <em>Yate</em> Perfecto</h2>
+      </div>
+      <div class="filters scroll-hidden-right">
+        <input class="search-box" type="text" id="searchInput" placeholder="Buscar yate o ubicación…">
+        <select class="filter-select" id="filterType">
+          <option value="all">Todos los tipos</option>
+          <option value="superyate">Superyates</option>
+          <option value="velero">Veleros</option>
+          <option value="catamarán">Catamaranes</option>
+          <option value="motor">A motor</option>
+          <option value="lancha">Lanchas</option>
+        </select>
+        <select class="filter-select" id="filterSort">
+          <option value="">Ordenar por…</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor valorados</option>
+        </select>
+        <select class="filter-select" id="filterPrice">
+          <option value="">Cualquier precio</option>
+          <option value="500">Hasta 500€/h</option>
+          <option value="1000">Hasta 1.000€/h</option>
+          <option value="2000">Hasta 2.000€/h</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-bar scroll-hidden">
+      <div class="results-count"><strong id="resultsNum">16</strong> yates encontrados</div>
+    </div>
+    <div class="yacht-grid" id="yachtGrid">
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+      <div class="skeleton-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line sk-title"></div><div class="sk-line sk-text"></div><div class="sk-line sk-text2"></div><div class="sk-meta"><div class="sk-meta-item"></div><div class="sk-meta-item"></div><div class="sk-meta-item"></div></div><div class="sk-footer"><div class="sk-price"></div><div class="sk-btn"></div></div></div></div>
+    </div>
+  </section>
+  <footer id="contacto">
+    <div><div class="footer-brand">NAUTICA Elite</div><p class="footer-desc">La experiencia náutica más exclusiva del Mediterráneo. Flota premium, tripulaciones profesionales y servicio personalizado 24/7.</p></div>
+    <div><div class="footer-col-title">Navegación</div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#dashboard">Nuestra flota</a><a href="/planes">Planes</a><a href="#contacto">Contacto</a></div></div>
+    <div><div class="footer-col-title">Contacto</div><div class="footer-links"><a href="#">+34 900 123 456</a><a href="#">reservas@nauticaelite.es</a><a href="#">Puerto Banús, Marbella</a></div></div>
+  </footer>
+  <div class="footer-bottom"><span>© 2025 Nautica Elite. Todos los derechos reservados.</span><span>Licencia Náutica Nº ES-MAR-2025-0142</span></div>
+
+  <!-- MODAL YATE -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-body">
+        <div class="modal-type" id="modalType"></div>
+        <h2 class="modal-name" id="modalName"></h2>
+        <div class="modal-location" id="modalLocation"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-amenities" id="modalAmenities"></div>
+        <div class="booking-form">
+          <h3 class="booking-title">Hacer una Reserva</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Tu nombre</label><input class="form-input" type="text" id="bookName" placeholder="Capitán García"></div>
+            <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" type="date" id="bookDate" onchange="comprobarDisponibilidad()"></div>
+          </div>
+          <div class="calendario">
+            <div class="cal-titulo">Disponibilidad del mes</div>
+            <div class="cal-nav"><button class="cal-btn" onclick="cambiarMes(-1)">‹</button><div class="cal-mes" id="cal-mes-titulo">—</div><button class="cal-btn" onclick="cambiarMes(1)">›</button></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-leyenda">
+              <div class="cal-leyenda-item"><div class="cal-dot" style="background:rgba(42,138,90,0.4)"></div>Disponible</div>
+              <div class="cal-leyenda-item"><div class="cal-dot" style="background:rgba(201,68,68,0.4)"></div>Ocupado</div>
+              <div class="cal-leyenda-item"><div class="cal-dot" style="background:var(--gold)"></div>Seleccionado</div>
+            </div>
+            <div class="disponibilidad-msg" id="disponibilidad-msg"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label">Modo de reserva</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+              <button id="modo-horas" onclick="setModo('horas')" style="padding:10px;background:#c9a84c;color:#0a0f1e;border:2px solid #c9a84c;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s">Por horas</button>
+              <button id="modo-dia" onclick="setModo('dia')" style="padding:10px;background:transparent;color:var(--muted);border:2px solid var(--border);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s">Día completo <span style="color:#2a8a5a;font-size:10px">-10%</span></button>
+            </div>
+            <div id="horas-input"><label class="form-label">Número de horas</label><input class="form-input" type="number" id="bookHours" min="1" max="24" value="4" placeholder="4" oninput="updatePriceSummary()"></div>
+            <div id="dia-info" style="display:none;background:rgba(42,138,90,0.1);border:1px solid rgba(42,138,90,0.3);padding:10px 14px;font-size:12px;color:#2a8a5a">✓ Día completo — 8 horas con 10% de descuento incluido</div>
+          </div>
+          <div class="price-summary" id="priceSummary"></div>
+          <button class="btn-confirm" id="btnConfirm">Confirmar Reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RESERVA RAPIDA -->
+  <div class="modal-overlay" id="reservaRapida">
+    <div class="modal" style="max-width:480px">
+      <button class="modal-close" onclick="cerrarReservaRapida()">✕</button>
+      <div class="modal-body">
+        <div class="modal-type">Reserva rápida</div>
+        <h2 class="modal-name" style="font-size:28px;margin-bottom:24px">Elige tu yate</h2>
+        <div class="form-group" style="margin-bottom:16px"><label class="form-label">Embarcación</label><select class="form-input" id="modalYate" onchange="calcularPrecioRapido()" style="cursor:pointer"></select></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" type="date" id="modalFecha"></div>
+          <div class="form-group"><label class="form-label">Horas</label><input class="form-input" type="number" id="modalHoras" min="1" max="24" value="4" oninput="calcularPrecioRapido()"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px"><label class="form-label">Tu nombre</label><input class="form-input" type="text" id="modalNombre" placeholder="Capitán García"></div>
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="form-label">Cupón de descuento (opcional)</label>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" type="text" id="modalCupon" placeholder="VERANO10" style="text-transform:uppercase;flex:1">
+            <button onclick="validarCupon()" style="background:rgba(201,168,76,0.1);border:1px solid var(--gold);color:var(--gold);padding:0 16px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;font-family:'DM Sans',sans-serif">Aplicar</button>
+          </div>
+          <div id="cupon-msg" style="font-size:11px;margin-top:6px;display:none"></div>
+        </div>
+        <div class="price-summary" style="margin-bottom:20px"><div class="price-total"><span>Total estimado</span><span id="modalPrecio">—</span></div></div>
+        <button class="btn-confirm" onclick="confirmarReservaRapida()">Confirmar Reserva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-icon">⚓</div>
+    <h2 class="success-title">¡Reserva Confirmada!</h2>
+    <div class="success-id" id="successId"></div>
+    <p class="success-info" id="successInfo"></p>
+    <button class="btn-primary" onclick="closeSuccess()">Volver a la flota</button>
+  </div>
+
+  <!-- CHAT WIDGET -->
+  <div id="chat-widget" style="position:fixed;bottom:24px;right:24px;z-index:9000;font-family:'DM Sans',sans-serif">
+    <button id="chat-btn" onclick="toggleChat()" style="width:56px;height:56px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(201,168,76,0.4);transition:all 0.3s;position:relative">
+      💬
+      <span id="chat-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:#c94444;color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;line-height:18px;text-align:center">!</span>
+    </button>
+    <div id="chat-window" style="display:none;position:absolute;bottom:68px;right:0;width:320px;background:#06090f;border:1px solid rgba(201,168,76,0.2);border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.5)">
+      <div style="background:linear-gradient(135deg,#0e1428,#1a2240);padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(201,168,76,0.1)">
+        <span style="font-size:18px">⚓</span>
+        <div><div style="font-size:13px;font-weight:600;color:#c9a84c">Soporte Náutica Elite</div><div style="font-size:10px;color:#3a4860">Responderemos lo antes posible</div></div>
+        <button onclick="toggleChat()" style="margin-left:auto;background:transparent;border:none;color:#3a4860;cursor:pointer;font-size:16px;line-height:1">✕</button>
+      </div>
+      <div id="chat-messages" style="height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:#0e1428;border-radius:8px;padding:10px 12px;font-size:12px;color:#8a9ab8;max-width:85%;align-self:flex-start">👋 Hola, ¿en qué podemos ayudarte hoy?</div>
+      </div>
+      <div style="padding:10px;border-top:1px solid rgba(201,168,76,0.1);display:flex;gap:8px">
+        <input id="chat-input" type="text" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')enviarMensaje()" style="flex:1;background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:8px 12px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='#c9a84c'" onblur="this.style.borderColor='#1a2240'">
+        <button onclick="enviarMensaje()" style="background:var(--gold);border:none;color:#0a0f1e;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:16px;font-weight:700;transition:background 0.2s">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let c of cookies) { const [k, v] = c.trim().split('='); if (k === name) return decodeURIComponent(v); }
+        return null;
+      }
+      const rol = getCookie('usuario_rol');
+      if (rol) {
+        document.getElementById('nav-perfil').style.display = 'block';
+        document.getElementById('nav-logout').style.display = 'block';
+        if (rol === 'admin') document.getElementById('nav-admin').style.display = 'block';
+      }
+    })();
+
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx-6+'px'; cursor.style.top = my-6+'px'; });
+    function animateCursor() { rx += (mx-rx)*0.12; ry += (my-ry)*0.12; cursorRing.style.left = rx-18+'px'; cursorRing.style.top = ry-18+'px'; requestAnimationFrame(animateCursor); }
+    animateCursor();
+    document.querySelectorAll('a, button, .yacht-card, select, input').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2)');
+      el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+    });
+
+    const pContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div'); p.className = 'particle';
+      p.style.cssText = `left:${Math.random()*100}%;top:${40+Math.random()*60}%;--dur:${3+Math.random()*5}s;--delay:${Math.random()*4}s;width:${Math.random()>0.7?3:2}px;height:${Math.random()>0.7?3:2}px;`;
+      pContainer.appendChild(p);
+    }
+
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); scrollObserver.unobserve(entry.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    function activarAnimacionesScroll() {
+      document.querySelectorAll('.scroll-hidden, .scroll-hidden-left, .scroll-hidden-right, .scroll-hidden-scale').forEach(el => scrollObserver.observe(el));
+    }
+
+    const counters = document.querySelectorAll('[data-count]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target; const target = parseInt(el.dataset.count); let current = 0; const step = target / 60;
+          const interval = setInterval(() => { current = Math.min(current + step, target); el.textContent = Math.floor(current).toLocaleString(); if (current >= target) clearInterval(interval); }, 16);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    function generateYachtSVG(yacht, height = 220) {
+      const photos = {1:'/yacht2.jpg',2:'/yacht3.jpg',3:'/yacht4.jpg',4:'/yacht1.jpg',5:'/yacht2.jpg',6:'/yacht3.jpg',7:'/yacht4.jpg',8:'/yacht1.jpg',9:'/yacht2.jpg',10:'/yacht3.jpg',11:'/yacht4.jpg',12:'/yacht1.jpg',13:'/yacht2.jpg',14:'/yacht3.jpg',15:'/yacht4.jpg',16:'/yacht1.jpg'};
+      return `<img src="${photos[yacht.id]||photos[1]}" style="width:100%;height:${height}px;object-fit:cover;display:block;transition:opacity 0.5s" loading="lazy" id="yimg-${yacht.id}"/>`;
+    }
+
+    function iniciarSliderTarjeta(yId, imgs) {
+      if (imgs.length > 1) {
+        let idx = 0;
+        const el = document.getElementById('yimg-' + yId);
+        if (el) el.src = imgs[0].url;
+        setInterval(() => {
+          idx = (idx + 1) % imgs.length;
+          const el2 = document.getElementById('yimg-' + yId);
+          if (el2) { el2.style.opacity='0'; setTimeout(() => { el2.src=imgs[idx].url; el2.style.opacity='1'; }, 400); }
+        }, 3000);
+      } else if (imgs.length === 1) {
+        const el = document.getElementById('yimg-' + yId);
+        if (el) el.src = imgs[0].url;
+      }
+    }
+
+    function renderCards(yachts) {
+      const grid = document.getElementById('yachtGrid');
+      document.getElementById('resultsNum').textContent = yachts.length;
+      if (yachts.length === 0) {
+        grid.innerHTML = `<div class="no-results"><div class="no-results-icon">⚓</div><div class="no-results-text">Sin resultados</div><p style="color:var(--muted);font-size:13px">Prueba a cambiar los filtros</p></div>`;
+        return;
+      }
+      grid.innerHTML = yachts.map(y => `
+        <div class="yacht-card" onclick="openModal(${y.id})">
+          <div class="card-visual">${generateYachtSVG(y)}<div class="card-badge">${y.badge}</div><div class="card-rating"><span class="star">★</span><span>${y.rating}</span><span style="color:var(--muted);font-size:11px">(${y.reviews})</span></div></div>
+          <div class="card-body">
+            <div class="card-type">${y.type}</div>
+            <h3 class="card-name">${y.name}</h3>
+            <p class="card-desc">${y.description}</p>
+            <div class="card-meta">
+              <div class="meta-item"><span class="meta-icon">📍</span>${y.location}</div>
+              <div class="meta-item"><span class="meta-icon">⚓</span>${y.length}</div>
+              <div class="meta-item"><span class="meta-icon">👥</span>${y.capacity} pers.</div>
+            </div>
+            <div class="card-amenities">${y.amenities.slice(0,3).map(a=>`<span class="amenity-tag">${a}</span>`).join('')}${y.amenities.length>3?`<span class="amenity-tag">+${y.amenities.length-3} más</span>`:''}</div>
+            <div class="card-footer">
+              <div class="card-price"><div class="price-amount">${y.pricePerHour.toLocaleString()}€</div><div class="price-unit">por hora</div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                ${y.plazas<=3?`<span style="font-size:10px;background:rgba(201,68,68,0.15);color:#c94444;border:1px solid rgba(201,68,68,0.3);padding:2px 8px;border-radius:10px;font-weight:600">🔴 Solo ${y.plazas} plaza${y.plazas===1?'':'s'}</span>`:y.plazas<=5?`<span style="font-size:10px;background:rgba(201,168,76,0.12);color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:2px 8px;border-radius:10px;font-weight:600">🟡 ${y.plazas} plazas</span>`:''}
+                <a href="/yate/${y.id}" onclick="event.stopPropagation()" style="font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;display:block;text-align:right;margin-bottom:4px" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">Ver detalles →</a>
+                <button class="btn-book" onclick="event.stopPropagation();openModal(${y.id})">Reservar</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+      activarAnimacionesScroll();
+      yachts.forEach(async y => {
+        try { const r = await fetch('/api/yachts/'+y.id+'/imagenes'); const imgs = await r.json(); iniciarSliderTarjeta(y.id, imgs); } catch(e) {}
+      });
+    }
+
+    let allYachts = [], currentYacht = null, paginaActual = 1;
+    const LIMIT = 6;
+
+    async function loadYachts(params={}, page=1) {
+      params.page=page; params.limit=LIMIT;
+      const res = await fetch('/api/yachts?'+new URLSearchParams(params).toString());
+      return await res.json();
+    }
+
+    async function applyFilters() {
+      paginaActual=1;
+      const type=document.getElementById('filterType').value, sort=document.getElementById('filterSort').value, maxPrice=document.getElementById('filterPrice').value, search=document.getElementById('searchInput').value.trim();
+      const params={};
+      if(type!=='all') params.type=type; if(sort) params.sort=sort; if(maxPrice) params.maxPrice=maxPrice; if(search) params.search=search;
+      const data=await loadYachts(params,1); allYachts=data.yachts; renderCards(allYachts); actualizarBotonVerMas(data);
+    }
+
+    (async()=>{ const data=await loadYachts({},1); allYachts=data.yachts; renderCards(allYachts); actualizarBotonVerMas(data); setTimeout(activarAnimacionesScroll,200); })();
+
+    ['filterType','filterSort','filterPrice'].forEach(id=>document.getElementById(id).addEventListener('change',applyFilters));
+    let searchTimer;
+    document.getElementById('searchInput').addEventListener('input',()=>{ clearTimeout(searchTimer); searchTimer=setTimeout(applyFilters,300); });
+
+    let calMes=new Date().getMonth(), calAnyo=new Date().getFullYear(), fechasOcupadas=[], calYachtId=null;
+
+    async function cargarDisponibilidad(yachtId) {
+      calYachtId=yachtId;
+      try { const res=await fetch(`/api/yachts/${yachtId}/disponibilidad`); const data=await res.json(); fechasOcupadas=data.map(d=>d.fecha); renderCalendario(); } catch(e) { renderCalendario(); }
+    }
+
+    function renderCalendario() {
+      const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+      document.getElementById('cal-mes-titulo').textContent=`${meses[calMes]} ${calAnyo}`;
+      const diasNombre=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+      const hoy=new Date(); hoy.setHours(0,0,0,0);
+      const fechaSeleccionada=document.getElementById('bookDate').value;
+      const primerDia=new Date(calAnyo,calMes,1), diasEnMes=new Date(calAnyo,calMes+1,0).getDate();
+      let inicioSemana=primerDia.getDay(); inicioSemana=inicioSemana===0?6:inicioSemana-1;
+      let html=diasNombre.map(d=>`<div class="cal-dia-nombre">${d}</div>`).join('');
+      for(let i=0;i<inicioSemana;i++) html+=`<div class="cal-dia vacio"></div>`;
+      for(let dia=1;dia<=diasEnMes;dia++) {
+        const fecha=new Date(calAnyo,calMes,dia);
+        const fechaStr=`${calAnyo}-${String(calMes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+        const esHoy=fecha.toDateString()===hoy.toDateString(), esPasado=fecha<hoy, esOcupado=fechasOcupadas.includes(fechaStr), esSeleccionado=fechaStr===fechaSeleccionada;
+        let clases='cal-dia';
+        if(esPasado) clases+=' pasado'; else if(esOcupado) clases+=' ocupado'; else clases+=' disponible';
+        if(esHoy) clases+=' hoy'; if(esSeleccionado) clases+=' seleccionado';
+        const onclick=(!esPasado&&!esOcupado)?`onclick="seleccionarFecha('${fechaStr}')"`:'' ;
+        html+=`<div class="${clases}" ${onclick}>${dia}</div>`;
+      }
+      document.getElementById('cal-grid').innerHTML=html;
+    }
+
+    function seleccionarFecha(fecha) { document.getElementById('bookDate').value=fecha; renderCalendario(); comprobarDisponibilidad(); }
+    function cambiarMes(dir) { calMes+=dir; if(calMes>11){calMes=0;calAnyo++;} if(calMes<0){calMes=11;calAnyo--;} renderCalendario(); }
+
+    async function comprobarDisponibilidad() {
+      const fecha=document.getElementById('bookDate').value, msg=document.getElementById('disponibilidad-msg');
+      if(!fecha||!calYachtId){msg.style.display='none';return;}
+      try {
+        const res=await fetch(`/api/yachts/${calYachtId}/disponible?fecha=${fecha}`), data=await res.json();
+        msg.style.display='block';
+        if(data.disponible){msg.className='disponibilidad-msg ok';msg.textContent=`✓ ${fecha} está disponible para reservar`;}
+        else{msg.className='disponibilidad-msg err';msg.textContent=`✗ ${fecha} ya está reservado — elige otra fecha`;}
+        renderCalendario();
+      } catch(e){msg.style.display='none';}
+    }
+
+    async function openModal(id) {
+      const res=await fetch('/api/yachts/'+id), yacht=await res.json();
+      currentYacht=yacht;
+      document.getElementById('modalVisual').innerHTML=generateYachtSVG(yacht,260);
+      try { const r=await fetch('/api/yachts/'+id+'/imagenes'); const imgs=await r.json(); iniciarSliderTarjeta(yacht.id,imgs); } catch(e){}
+      document.getElementById('modalType').textContent=yacht.type;
+      document.getElementById('modalName').textContent=yacht.name;
+      document.getElementById('modalLocation').textContent='📍 '+yacht.location;
+      document.getElementById('modalDesc').textContent=yacht.description;
+      document.getElementById('modalSpecs').innerHTML=`<div class="spec-item"><div class="spec-val">${yacht.length}</div><div class="spec-key">Eslora</div></div><div class="spec-item"><div class="spec-val">${yacht.capacity}</div><div class="spec-key">Capacidad</div></div><div class="spec-item"><div class="spec-val">★ ${yacht.rating}</div><div class="spec-key">${yacht.reviews} reseñas</div></div>`;
+      document.getElementById('modalAmenities').innerHTML=yacht.amenities.map(a=>`<span class="amenity-tag">${a}</span>`).join('');
+      const today=new Date().toISOString().split('T')[0];
+      document.getElementById('bookDate').min=today; document.getElementById('bookDate').value=today;
+      document.getElementById('disponibilidad-msg').style.display='none';
+      calMes=new Date().getMonth(); calAnyo=new Date().getFullYear();
+      cargarDisponibilidad(id); updatePriceSummary();
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow='hidden';
+    }
+
+    let modoReserva='horas';
+    function setModo(modo) {
+      modoReserva=modo;
+      ['horas','dia'].forEach(m=>{
+        const btn=document.getElementById('modo-'+m);
+        btn.style.background=modo===m?'var(--gold)':'transparent';
+        btn.style.color=modo===m?'var(--navy)':'var(--muted)';
+        btn.style.borderColor=modo===m?'var(--gold)':'var(--border)';
+      });
+      document.getElementById('horas-input').style.display=modo==='horas'?'block':'none';
+      document.getElementById('dia-info').style.display=modo==='dia'?'block':'none';
+      updatePriceSummary();
+    }
+
+    function updatePriceSummary() {
+      if(!currentYacht) return;
+      const hours=modoReserva==='dia'?8:(parseInt(document.getElementById('bookHours').value)||1);
+      const descDia=modoReserva==='dia'?0.10:0;
+      const base=currentYacht.pricePerHour*hours, baseDesc=Math.round(base*(1-descDia));
+      const fee=Math.round(baseDesc*0.08), iva=Math.round(baseDesc*0.21);
+      document.getElementById('priceSummary').innerHTML=`
+        <div class="price-row"><span>${currentYacht.name} × ${hours}h</span><span>${base.toLocaleString()}€</span></div>
+        ${descDia>0?`<div class="price-row" style="color:#2a8a5a"><span>Descuento día completo</span><span>-${Math.round(base*descDia).toLocaleString()}€</span></div>`:''}
+        <div class="price-row"><span>Tasas portuarias</span><span>${fee.toLocaleString()}€</span></div>
+        <div class="price-row"><span>IVA (21%)</span><span>${iva.toLocaleString()}€</span></div>
+        <div class="price-total"><span>Total</span><span>${(baseDesc+fee+iva).toLocaleString()}€</span></div>`;
+    }
+
+    document.getElementById('bookHours').addEventListener('input',updatePriceSummary);
+    function closeModal(){document.getElementById('modalOverlay').classList.remove('active');document.body.style.overflow='';}
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+    document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))closeModal();});
+
+    document.getElementById('btnConfirm').addEventListener('click',async()=>{
+      const name=document.getElementById('bookName').value.trim(), date=document.getElementById('bookDate').value;
+      const hours=modoReserva==='dia'?'8':document.getElementById('bookHours').value;
+      if(!name){document.getElementById('bookName').style.borderColor='#ef4444';return;}
+      if(!date){document.getElementById('bookDate').style.borderColor='#ef4444';return;}
+      const res=await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({yachtId:currentYacht.id,hours,date,name})});
+      const data=await res.json();
+      if(data.success){closeModal();document.getElementById('successId').textContent='Ref: '+data.booking.id;document.getElementById('successInfo').textContent=`${data.booking.yacht} · ${hours}h · ${new Date(date+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · Total: ${data.booking.total.toLocaleString()}€`;document.getElementById('successOverlay').classList.add('active');}
+    });
+
+    function closeSuccess(){document.getElementById('successOverlay').classList.remove('active');}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSuccess();cerrarReservaRapida();}});
+
+    function abrirReservaRapida() {
+      const today=new Date().toISOString().split('T')[0];
+      document.getElementById('modalFecha').min=today; document.getElementById('modalFecha').value=today;
+      document.getElementById('modalYate').innerHTML=allYachts.map(y=>`<option value="${y.id}">${y.name} — ${y.pricePerHour.toLocaleString()}€/h</option>`).join('');
+      calcularPrecioRapido();
+      document.getElementById('reservaRapida').classList.add('active');
+      document.body.style.overflow='hidden';
+    }
+
+    function cerrarReservaRapida(){document.getElementById('reservaRapida').classList.remove('active');document.body.style.overflow='';}
+    document.getElementById('reservaRapida').addEventListener('click',e=>{if(e.target===document.getElementById('reservaRapida'))cerrarReservaRapida();});
+
+    function calcularPrecioRapido() {
+      const sel=document.getElementById('modalYate'), yate=allYachts.find(y=>y.id===parseInt(sel.value)), horas=parseInt(document.getElementById('modalHoras').value)||1;
+      if(!yate) return;
+      document.getElementById('modalPrecio').textContent=(yate.pricePerHour*horas).toLocaleString()+'€';
+    }
+
+    let cuponValidado=null;
+    async function validarCupon() {
+      const codigo=document.getElementById('modalCupon').value.trim(), msg=document.getElementById('cupon-msg');
+      if(!codigo) return;
+      try {
+        const res=await fetch('/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo})});
+        const data=await res.json();
+        if(data.ok){cuponValidado=data.codigo;msg.style.display='block';msg.style.color='#2a8a5a';msg.textContent=`✓ Cupón aplicado — ${data.descuento}% de descuento`;document.getElementById('modalCupon').style.borderColor='#2a8a5a';}
+        else{cuponValidado=null;msg.style.display='block';msg.style.color='#c94444';msg.textContent='✗ '+(data.error||'Cupón no válido');}
+      } catch(e){msg.style.display='block';msg.style.color='#c94444';msg.textContent='✗ Error de conexión';}
+    }
+
+    async function confirmarReservaRapida() {
+      const yachtId=document.getElementById('modalYate').value, fecha=document.getElementById('modalFecha').value, horas=document.getElementById('modalHoras').value, nombre=document.getElementById('modalNombre').value.trim();
+      if(!nombre||!fecha){alert('Rellena todos los campos');return;}
+      const btn=document.querySelector('#reservaRapida .btn-confirm');
+      btn.textContent='Redirigiendo a Stripe...'; btn.disabled=true;
+      try {
+        const res=await fetch('/api/stripe/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({yachtId,hours:horas,date:fecha,nombre,cupon:cuponValidado})});
+        const data=await res.json();
+        if(data.url){window.location.href=data.url;}
+        else{alert('Error: '+(data.error||'No se pudo crear el pago'));btn.textContent='Confirmar Reserva';btn.disabled=false;}
+      } catch(e){alert('Error de conexión');btn.textContent='Confirmar Reserva';btn.disabled=false;}
+    }
+
+    function actualizarBotonVerMas(data) {
+      let btn=document.getElementById('btn-ver-mas');
+      if(!btn){btn=document.createElement('div');btn.id='btn-ver-mas';btn.style.cssText='text-align:center;margin-top:40px';document.getElementById('yachtGrid').after(btn);}
+      const restantes=data.total-(data.page*data.limit);
+      if(data.hasMore){btn.innerHTML=`<button onclick="cargarMas()" style="padding:14px 40px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif" onmouseover="this.style.background='var(--gold)';this.style.color='var(--navy)'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">Ver más yates (${restantes} restantes)</button>`;}
+      else{btn.innerHTML='';}
+    }
+
+    async function cargarMas() {
+      paginaActual++;
+      const type=document.getElementById('filterType').value, sort=document.getElementById('filterSort').value, maxPrice=document.getElementById('filterPrice').value, search=document.getElementById('searchInput').value.trim();
+      const params={};
+      if(type!=='all') params.type=type; if(sort) params.sort=sort; if(maxPrice) params.maxPrice=maxPrice; if(search) params.search=search;
+      const data=await loadYachts(params,paginaActual); allYachts=[...allYachts,...data.yachts];
+      const grid=document.getElementById('yachtGrid');
+      data.yachts.forEach(y=>{
+        const div=document.createElement('div'); div.className='yacht-card'; div.onclick=()=>openModal(y.id);
+        div.innerHTML=`<div class="card-visual">${generateYachtSVG(y)}<div class="card-badge">${y.badge}</div><div class="card-rating"><span class="star">★</span><span>${y.rating}</span><span style="color:var(--muted);font-size:11px">(${y.reviews})</span></div></div><div class="card-body"><div class="card-type">${y.type}</div><h3 class="card-name">${y.name}</h3><p class="card-desc">${y.description}</p><div class="card-meta"><div class="meta-item"><span class="meta-icon">📍</span>${y.location}</div><div class="meta-item"><span class="meta-icon">⚓</span>${y.length}</div><div class="meta-item"><span class="meta-icon">👥</span>${y.capacity} pers.</div></div><div class="card-amenities">${y.amenities.slice(0,3).map(a=>`<span class="amenity-tag">${a}</span>`).join('')}${y.amenities.length>3?`<span class="amenity-tag">+${y.amenities.length-3} más</span>`:''}</div><div class="card-footer"><div class="card-price"><div class="price-amount">${y.pricePerHour.toLocaleString()}€</div><div class="price-unit">por hora</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${y.plazas<=3?`<span style="font-size:10px;background:rgba(201,68,68,0.15);color:#c94444;border:1px solid rgba(201,68,68,0.3);padding:2px 8px;border-radius:10px;font-weight:600">🔴 Solo ${y.plazas} plaza${y.plazas===1?'':'s'}</span>`:y.plazas<=5?`<span style="font-size:10px;background:rgba(201,168,76,0.12);color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:2px 8px;border-radius:10px;font-weight:600">🟡 ${y.plazas} plazas</span>`:''}<a href="/yate/${y.id}" onclick="event.stopPropagation()" style="font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;display:block;text-align:right;margin-bottom:4px" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">Ver detalles →</a><button class="btn-book" onclick="event.stopPropagation();openModal(${y.id})">Reservar</button></div></div></div>`;
+        grid.appendChild(div);
+        fetch('/api/yachts/'+y.id+'/imagenes').then(r=>r.json()).then(imgs=>iniciarSliderTarjeta(y.id,imgs)).catch(()=>{});
+      });
+      actualizarBotonVerMas(data);
+    }
+
+    // ── CHAT ──
+    let chatAbierto=false, chatUsuarioId=null, chatUsuarioNombre='Usuario';
+    (async()=>{ try{ const res=await fetch('/api/me'); if(res.ok){ const u=await res.json(); chatUsuarioId=u.id; chatUsuarioNombre=u.nombre||u.email; } }catch(e){} })();
+
+    function toggleChat() {
+      chatAbierto=!chatAbierto;
+      document.getElementById('chat-window').style.display=chatAbierto?'block':'none';
+      document.getElementById('chat-badge').style.display='none';
+      if(chatAbierto) document.getElementById('chat-input').focus();
+    }
+
+    function agregarMensajeChat(texto,tipo) {
+      const msgs=document.getElementById('chat-messages');
+      const div=document.createElement('div');
+      div.style.cssText=`background:${tipo==='usuario'?'rgba(201,168,76,0.12)':'#0e1428'};border-radius:8px;padding:10px 12px;font-size:12px;color:${tipo==='usuario'?'#c9a84c':'#8a9ab8'};max-width:85%;align-self:${tipo==='usuario'?'flex-end':'flex-start'}`;
+      div.textContent=texto;
+      msgs.appendChild(div);
+      msgs.scrollTop=msgs.scrollHeight;
+    }
+
+    async function enviarMensaje() {
+      const input=document.getElementById('chat-input'), texto=input.value.trim();
+      if(!texto) return;
+      input.value='';
+      agregarMensajeChat(texto,'usuario');
+      try {
+        await fetch('/api/chat/mensaje',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:texto,usuario_id:chatUsuarioId,usuario_nombre:chatUsuarioNombre})});
+      } catch(e){}
+    }
+
+    const chatWs=new WebSocket('ws://localhost:3000');
+    chatWs.onmessage=(e)=>{
+      try {
+        const data=JSON.parse(e.data);
+        if(data.tipo==='chat_respuesta'){
+          if(!chatAbierto) document.getElementById('chat-badge').style.display='flex';
+          agregarMensajeChat('⚓ Soporte: '+data.mensaje,'admin');
+        }
+      } catch(err){}
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÁUTICA ELITE — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#e8e0d0;min-height:100vh;display:flex}
+    .sidebar{width:220px;min-width:220px;background:#06090f;border-right:1px solid #1a2240;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0}
+    .logo{padding:28px 24px 24px;border-bottom:1px solid #1a2240}
+    .logo h1{font-family:'Playfair Display',serif;color:#c9a84c;font-size:16px;letter-spacing:3px;text-transform:uppercase}
+    .logo p{color:#3a4860;font-size:10px;letter-spacing:1.5px;margin-top:4px;text-transform:uppercase}
+    .nav{padding:16px 0;flex:1;overflow-y:auto}
+    .nav-label{padding:12px 24px 4px;font-size:9px;letter-spacing:2px;color:#2a3455;text-transform:uppercase}
+    .nav-item{display:flex;align-items:center;gap:12px;padding:10px 24px;color:#6a7a9a;cursor:pointer;transition:all .2s;border-left:2px solid transparent;font-size:13px;text-decoration:none}
+    .nav-item:hover{color:#c9a84c;background:rgba(201,168,76,.05)}
+    .nav-item.active{color:#c9a84c;border-left-color:#c9a84c;background:rgba(201,168,76,.08)}
+    .nav-item .badge-num{background:#c94444;color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:auto}
+    .sidebar-footer{padding:16px 24px;border-top:1px solid #1a2240;display:flex;align-items:center;gap:12px}
+    .sidebar-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c9a84c,#8a6b2a);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0a0f1e;flex-shrink:0}
+    .main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+    .topbar{height:60px;border-bottom:1px solid #1a2240;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#08101f;position:sticky;top:0;z-index:10}
+    .topbar-title{font-family:'Playfair Display',serif;font-size:18px;color:#e8e0d0;font-style:italic}
+    .badge-admin{background:#c9a84c;color:#0a0f1e;font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;letter-spacing:1px}
+    .content{flex:1;padding:28px 32px}
+    .section{display:none}
+    .section.active{display:block}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+    .stat-card{background:#06090f;border:1px solid #1a2240;border-radius:8px;padding:18px 20px;position:relative;overflow:hidden}
+    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+    .stat-card.gold::before{background:#c9a84c}
+    .stat-card.blue::before{background:#3a6dd8}
+    .stat-card.green::before{background:#2a8a5a}
+    .stat-card.red::before{background:#c94444}
+    .stat-label{font-size:10px;letter-spacing:1.5px;color:#4a5880;text-transform:uppercase;margin-bottom:8px}
+    .stat-val{font-family:'Playfair Display',serif;font-size:26px;color:#e8e0d0}
+    .stat-sub{font-size:11px;margin-top:6px;color:#2a8a5a}
+    .panel{background:#06090f;border:1px solid #1a2240;border-radius:8px;overflow:hidden;margin-bottom:20px}
+    .panel-header{padding:14px 20px;border-bottom:1px solid #1a2240;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .panel-title{font-family:'Playfair Display',serif;font-size:14px;color:#c9a84c;font-style:italic}
+    .search-box{background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:7px 14px;border-radius:5px;font-size:12px;font-family:'DM Sans',sans-serif;width:220px;outline:none}
+    .search-box:focus{border-color:#c9a84c}
+    .search-box::placeholder{color:#3a4860}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;font-size:9px;letter-spacing:1.5px;color:#2a3455;text-transform:uppercase;padding:10px 20px;border-bottom:1px solid #1a2240}
+    td{padding:10px 20px;border-bottom:1px solid #0e1428;font-size:12px;color:#8a9ab8;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    .badge{font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600}
+    .badge.activo{background:rgba(42,138,90,.15);color:#2a8a5a}
+    .badge.baneado{background:rgba(201,68,68,.15);color:#c94444}
+    .badge.admin{background:rgba(201,168,76,.15);color:#c9a84c}
+    .badge.usuario{background:rgba(58,74,96,.3);color:#6a7a9a}
+    .badge.pendiente{background:rgba(201,168,76,.12);color:#c9a84c;border:1px solid rgba(201,168,76,.2)}
+    .badge.cancelada{background:rgba(201,68,68,.12);color:#c94444}
+    .badge-plan{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:600}
+    .badge-plan.free{background:rgba(58,74,96,.2);color:#3a4860}
+    .badge-plan.marinero{background:rgba(58,109,216,.15);color:#6a9de8}
+    .badge-plan.capitan{background:rgba(201,168,76,.15);color:#c9a84c}
+    .badge-plan.elite{background:rgba(138,77,216,.15);color:#b07af0}
+    .btn{font-size:11px;padding:5px 12px;border-radius:4px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .2s}
+    .btn-gold{background:#c9a84c;color:#0a0f1e}
+    .btn-gold:hover{background:#d4b55c}
+    .btn-red{background:rgba(201,68,68,.15);color:#c94444;border:1px solid rgba(201,68,68,.3)}
+    .btn-red:hover{background:rgba(201,68,68,.3)}
+    .btn-blue{background:rgba(58,109,216,.15);color:#6a9de8;border:1px solid rgba(58,109,216,.3)}
+    .btn-blue:hover{background:rgba(58,109,216,.3)}
+    .btn-ghost{background:transparent;color:#6a7a9a;border:1px solid #1a2240}
+    .btn-ghost:hover{border-color:#c9a84c;color:#c9a84c}
+    .btn-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .log-item{padding:10px 20px;border-bottom:1px solid #0e1428;display:flex;align-items:center;gap:12px;font-size:12px}
+    .log-item:last-child{border-bottom:none}
+    .log-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+    .log-dot.info{background:#3a6dd8}
+    .log-dot.warn{background:#c9a84c}
+    .log-dot.danger{background:#c94444}
+    .log-time{color:#3a4860;font-size:10px;min-width:60px}
+    .log-msg{color:#8a9ab8;flex:1}
+    .visit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:20px}
+    .visit-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .visit-bar-outer{width:100%;height:80px;background:#0e1428;border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+    .visit-bar-inner{width:100%;background:#c9a84c;opacity:.7;border-radius:3px}
+    .visit-day{font-size:10px;color:#3a4860}
+    .visit-num{font-size:10px;color:#6a7a9a}
+    .config-row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #1a2240}
+    .config-row:last-child{border-bottom:none}
+    .config-label{font-size:13px;color:#c8d0e0}
+    .config-desc{font-size:11px;color:#3a4860;margin-top:3px}
+    input[type=text],input[type=email],select{background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:7px 12px;border-radius:5px;font-size:12px;font-family:'DM Sans',sans-serif;width:200px;outline:none}
+    input:focus,select:focus{border-color:#c9a84c}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+    .modal-overlay.open{display:flex}
+    .modal{background:#06090f;border:1px solid #1a2240;border-radius:10px;padding:28px;width:360px}
+    .modal h3{font-family:'Playfair Display',serif;color:#c9a84c;font-size:16px;margin-bottom:16px}
+    .modal p{font-size:13px;color:#8a9ab8;margin-bottom:20px;line-height:1.6}
+    .modal-btns{display:flex;gap:10px;justify-content:flex-end}
+    .empty{padding:30px 20px;text-align:center;color:#3a4860;font-size:13px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+    .sus-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+    .sus-stat{background:#06090f;border:1px solid #1a2240;border-radius:8px;padding:16px 20px}
+    .sus-stat-val{font-family:'Playfair Display',serif;font-size:22px;color:#c9a84c}
+    .sus-stat-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#3a4860;margin-top:4px}
+    /* CHAT PANEL */
+    .chat-layout{display:grid;grid-template-columns:280px 1fr;gap:0;height:520px;border:1px solid #1a2240;border-radius:8px;overflow:hidden}
+    .chat-lista{background:#06090f;border-right:1px solid #1a2240;overflow-y:auto}
+    .chat-conv-item{padding:12px 16px;border-bottom:1px solid #0e1428;cursor:pointer;transition:background 0.2s}
+    .chat-conv-item:hover{background:#0e1428}
+    .chat-conv-item.active{background:rgba(201,168,76,0.08);border-left:2px solid #c9a84c}
+    .chat-conv-nombre{font-size:12px;font-weight:600;color:#c8d0e0}
+    .chat-conv-preview{font-size:11px;color:#3a4860;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chat-conv-badge{background:#c94444;color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:auto;flex-shrink:0}
+    .chat-main{display:flex;flex-direction:column;background:#08101f}
+    .chat-header{padding:12px 20px;border-bottom:1px solid #1a2240;display:flex;align-items:center;justify-content:space-between}
+    .chat-messages-admin{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .chat-msg-usuario{background:#0e1428;border-radius:8px;padding:10px 14px;font-size:12px;color:#8a9ab8;max-width:75%;align-self:flex-start}
+    .chat-msg-admin{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:10px 14px;font-size:12px;color:#c9a84c;max-width:75%;align-self:flex-end}
+    .chat-msg-fecha{font-size:10px;color:#2a3455;margin-top:4px}
+    .chat-input-area{padding:12px 16px;border-top:1px solid #1a2240;display:flex;gap:8px}
+    .chat-input-admin{flex:1;background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:8px 14px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+    .chat-input-admin:focus{border-color:#c9a84c}
+    .chat-stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .chat-stat{background:#06090f;border:1px solid #1a2240;border-radius:8px;padding:16px 20px}
+    .chat-stat-val{font-family:'Playfair Display',serif;font-size:22px;color:#c9a84c}
+    .chat-stat-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#3a4860;margin-top:4px}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/dashboard" style="text-decoration:none"><div class="logo"><h1>Náutica</h1><p>Panel de control</p></div></a>
+    <nav class="nav">
+      <div class="nav-label">General</div>
+      <a href="#" class="nav-item active" data-section="dashboard">&#9632; Dashboard</a>
+      <a href="#" class="nav-item" data-section="usuarios">&#9632; Usuarios</a>
+      <a href="#" class="nav-item" data-section="visitas">&#9632; Visitas</a>
+      <a href="#" class="nav-item" data-section="logs">&#9632; Logs</a>
+      <div class="nav-label">Gestión</div>
+      <a href="#" class="nav-item" data-section="yates">&#9632; Yates</a>
+      <a href="#" class="nav-item" data-section="pagos">&#9632; Pagos</a>
+      <a href="#" class="nav-item" data-section="suscripciones">&#9632; Suscripciones</a>
+      <a href="#" class="nav-item" data-section="cupones">&#9632; Cupones</a>
+      <a href="#" class="nav-item" data-section="valoraciones">&#9632; Valoraciones</a>
+      <a href="#" class="nav-item" data-section="chat">&#9632; Chat <span class="badge-num" id="chat-nav-badge" style="display:none">0</span></a>
+      <a href="#" class="nav-item" data-section="config">&#9632; Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-avatar">A</div>
+      <div><div style="font-size:12px;color:#c8d0e0">Admin</div><div style="font-size:10px;color:#3a4860;margin-top:2px">Administrador</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <span style="font-size:12px;color:#3a4860" id="reloj"></span>
+        <span class="badge-admin">ADMIN</span>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card gold"><div class="stat-label">Usuarios totales</div><div class="stat-val" id="stat-total">—</div><div class="stat-sub" id="stat-sub">cargando...</div></div>
+          <div class="stat-card red"><div class="stat-label">Baneados</div><div class="stat-val" id="stat-baneados">—</div><div class="stat-sub" style="color:#c94444">bloqueados</div></div>
+          <div class="stat-card blue"><div class="stat-label">Admins</div><div class="stat-val" id="stat-admins">—</div><div class="stat-sub">acceso total</div></div>
+          <div class="stat-card green"><div class="stat-label">Visitas hoy</div><div class="stat-val" id="stat-visitas">—</div><div class="stat-sub">esta sesión</div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><div class="panel-header"><span class="panel-title">Usuarios recientes</span></div><div id="dash-usuarios"></div></div>
+          <div class="panel"><div class="panel-header"><span class="panel-title">Actividad reciente</span></div><div id="dash-logs"></div></div>
+        </div>
+      </section>
+
+      <!-- USUARIOS -->
+      <section class="section" id="sec-usuarios">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Gestión de usuarios</span><input class="search-box" type="text" placeholder="Buscar nombre o email..." oninput="filtrar(this.value)"></div>
+          <table><thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Plan</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VISITAS -->
+      <section class="section" id="sec-visitas">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Visitas — últimos 7 días</span></div>
+          <div class="visit-grid" id="visit-grid"></div>
+          <div style="padding:0 20px 20px;display:flex;gap:24px">
+            <div><div class="stat-label">Total semana</div><div style="font-size:20px;font-family:'Playfair Display',serif;color:#e8e0d0" id="v-total">—</div></div>
+            <div><div class="stat-label">Media diaria</div><div style="font-size:20px;font-family:'Playfair Display',serif;color:#e8e0d0" id="v-media">—</div></div>
+            <div><div class="stat-label">Pico máximo</div><div style="font-size:20px;font-family:'Playfair Display',serif;color:#c9a84c" id="v-max">—</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGS -->
+      <section class="section" id="sec-logs">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Logs de actividad</span><button class="btn btn-ghost" onclick="limpiarLogs()">Limpiar</button></div>
+          <div id="logs-list"><div class="empty">Sin actividad.</div></div>
+        </div>
+      </section>
+
+      <!-- YATES -->
+      <section class="section" id="sec-yates">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Flota de embarcaciones</span></div>
+          <table><thead><tr><th>ID</th><th>Embarcación</th><th>Tipo</th><th>Capacidad</th><th>Precio/hora</th><th>Imagen actual</th><th>Subir foto</th></tr></thead>
+          <tbody id="yates-tbody"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- PAGOS -->
+      <section class="section" id="sec-pagos">
+        <div class="sus-stats">
+          <div class="sus-stat"><div class="sus-stat-val" id="p-total">—</div><div class="sus-stat-label">Total pagos</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="p-completados">—</div><div class="sus-stat-label">Completados</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="p-pendientes">—</div><div class="sus-stat-label">Pendientes</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="p-recaudado">—</div><div class="sus-stat-label">Total recaudado</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Historial de pagos</span><button class="btn btn-gold" onclick="cargarPagos()">Actualizar</button></div>
+          <table><thead><tr><th>ID</th><th>Usuario</th><th>Yate</th><th>Fecha</th><th>Horas</th><th>Total</th><th>Estado</th></tr></thead>
+          <tbody id="pagos-tbody"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- SUSCRIPCIONES -->
+      <section class="section" id="sec-suscripciones">
+        <div class="sus-stats">
+          <div class="sus-stat"><div class="sus-stat-val" id="s-total">—</div><div class="sus-stat-label">Suscriptores</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="s-activas">—</div><div class="sus-stat-label">Activas</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="s-mrr">—</div><div class="sus-stat-label">MRR estimado</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="s-elite">—</div><div class="sus-stat-label">Plan Élite</div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><div class="panel-header"><span class="panel-title">Distribución de planes</span></div><div style="padding:20px" id="planes-dist"><div class="empty">Cargando...</div></div></div>
+          <div class="panel"><div class="panel-header"><span class="panel-title">Ingresos por plan</span></div><div style="padding:20px" id="ingresos-plan"><div class="empty">Cargando...</div></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Listado de suscripciones</span><button class="btn btn-gold" onclick="cargarSuscripciones()">Actualizar</button></div>
+          <table><thead><tr><th>ID</th><th>Usuario</th><th>Plan</th><th>Estado</th><th>Desde</th><th>Stripe ID</th></tr></thead>
+          <tbody id="sus-tbody"><tr><td colspan="6" class="empty">Cargando...</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- VALORACIONES -->
+      <section class="section" id="sec-valoraciones">
+        <div class="sus-stats" style="grid-template-columns:repeat(3,1fr)">
+          <div class="sus-stat"><div class="sus-stat-val" id="val-total">—</div><div class="sus-stat-label">Total valoraciones</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="val-media">—</div><div class="sus-stat-label">Media general</div></div>
+          <div class="sus-stat"><div class="sus-stat-val" id="val-5">—</div><div class="sus-stat-label">Valoraciones 5★</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Todas las valoraciones</span><button class="btn btn-gold" onclick="cargarValoraciones()">Actualizar</button></div>
+          <table><thead><tr><th>Usuario</th><th>Yate</th><th>Puntuación</th><th>Comentario</th><th>Fecha</th></tr></thead>
+          <tbody id="val-tbody"><tr><td colspan="5" class="empty">Cargando...</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- CUPONES -->
+      <section class="section" id="sec-cupones">
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-header"><span class="panel-title">Crear cupón</span></div>
+          <div style="padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end">
+            <div><div class="stat-label" style="margin-bottom:6px">Código</div><input type="text" id="c-codigo" placeholder="VERANO10" style="width:100%;text-transform:uppercase"></div>
+            <div><div class="stat-label" style="margin-bottom:6px">Descuento %</div><input type="text" id="c-descuento" placeholder="10" style="width:100%"></div>
+            <div><div class="stat-label" style="margin-bottom:6px">Usos máximos</div><input type="text" id="c-usos" placeholder="100" style="width:100%"></div>
+            <div><div class="stat-label" style="margin-bottom:6px">Expira (opcional)</div><input type="date" id="c-expira" style="width:100%"></div>
+            <button class="btn btn-gold" onclick="crearCupon()" style="height:36px">Crear</button>
+          </div>
+          <div id="cupon-alert" style="padding:0 20px 16px;font-size:12px;display:none"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Cupones activos</span><button class="btn btn-gold" onclick="cargarCupones()">Actualizar</button></div>
+          <table><thead><tr><th>Código</th><th>Descuento</th><th>Usos</th><th>Máx.</th><th>Expira</th><th>Estado</th><th>Acción</th></tr></thead>
+          <tbody id="cupones-tbody"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="section" id="sec-chat">
+        <div class="chat-stats-bar">
+          <div class="chat-stat"><div class="chat-stat-val" id="chat-total">—</div><div class="chat-stat-label">Mensajes totales</div></div>
+          <div class="chat-stat"><div class="chat-stat-val" id="chat-no-leidos">—</div><div class="chat-stat-label">Sin responder</div></div>
+          <div class="chat-stat"><div class="chat-stat-val" id="chat-usuarios">—</div><div class="chat-stat-label">Usuarios distintos</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Chat de soporte</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" onclick="cargarChat()">Actualizar</button>
+              <button class="btn btn-gold" onclick="marcarTodoLeido()">Marcar todo leído</button>
+            </div>
+          </div>
+          <div class="chat-layout">
+            <div class="chat-lista" id="chat-lista"><div class="empty">Cargando conversaciones...</div></div>
+            <div class="chat-main" id="chat-main">
+              <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#2a3455;font-size:13px">Selecciona una conversación</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIG -->
+      <section class="section" id="sec-config">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Configuración</span></div>
+          <div class="config-row"><div><div class="config-label">Nombre del sitio</div><div class="config-desc">Visible en la web</div></div><input type="text" value="Náutica Elite"></div>
+          <div class="config-row"><div><div class="config-label">Email de contacto</div><div class="config-desc">Para notificaciones</div></div><input type="email" value="admin@nautica.com"></div>
+          <div class="config-row"><div><div class="config-label">Registro de usuarios</div><div class="config-desc">Permitir nuevos registros</div></div><select><option>Activado</option><option>Desactivado</option></select></div>
+          <div class="config-row"><button class="btn btn-gold">Guardar cambios</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modal-eliminar">
+    <div class="modal">
+      <h3>Eliminar usuario</h3>
+      <p>¿Seguro que quieres eliminar a <strong id="modal-nombre"></strong>? No se puede deshacer.</p>
+      <div class="modal-btns"><button class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button><button class="btn btn-red" id="modal-ok">Eliminar</button></div>
+    </div>
+  </div>
+
+  <script>
+    let usuarios = [];
+    let todosLosMensajes = [];
+    let conversacionActual = null;
+    let visitas = JSON.parse(localStorage.getItem('visitas') || 'null');
+    const hoy = new Date().toISOString().slice(0,10);
+
+    if(!visitas){ visitas=[]; for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);visitas.push({dia:d.toISOString().slice(0,10),count:Math.floor(Math.random()*80)+20});} }
+    const hoyV=visitas.find(v=>v.dia===hoy);
+    if(hoyV) hoyV.count++; else { visitas.push({dia:hoy,count:1}); visitas=visitas.slice(-7); }
+    localStorage.setItem('visitas',JSON.stringify(visitas));
+    document.getElementById('stat-visitas').textContent=visitas.find(v=>v.dia===hoy)?.count||1;
+    setInterval(()=>{document.getElementById('reloj').textContent=new Date().toLocaleTimeString('es-ES');},1000);
+    document.getElementById('reloj').textContent=new Date().toLocaleTimeString('es-ES');
+
+    const titulos={dashboard:'Dashboard',usuarios:'Usuarios',visitas:'Visitas',logs:'Logs',yates:'Yates',pagos:'Pagos',suscripciones:'Suscripciones',cupones:'Cupones',valoraciones:'Valoraciones',chat:'Chat de soporte',config:'Configuración'};
+
+    function setSection(id) {
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      document.getElementById('sec-'+id)?.classList.add('active');
+      document.querySelector('[data-section="'+id+'"]')?.classList.add('active');
+      document.getElementById('page-title').textContent=titulos[id]||id;
+      if(id==='usuarios') cargar();
+      if(id==='visitas') renderVisitas();
+      if(id==='logs') cargarLogsDB();
+      if(id==='pagos') cargarPagos();
+      if(id==='cupones') cargarCupones();
+      if(id==='valoraciones') cargarValoraciones();
+      if(id==='yates') cargarYates();
+      if(id==='suscripciones') cargarSuscripciones();
+      if(id==='chat') cargarChat();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(i=>i.addEventListener('click',e=>{e.preventDefault();setSection(i.dataset.section);}));
+
+    // ── CHAT ADMIN ──
+    async function cargarChat() {
+      try {
+        const res = await fetch('/api/admin/chat');
+        const msgs = await res.json();
+        todosLosMensajes = msgs;
+
+        // Stats
+        const sinResponder = msgs.filter(m => !m.respuesta).length;
+        const usuarios = [...new Set(msgs.map(m => m.usuario_nombre))].length;
+        document.getElementById('chat-total').textContent = msgs.length;
+        document.getElementById('chat-no-leidos').textContent = sinResponder;
+        document.getElementById('chat-usuarios').textContent = usuarios;
+
+        // Badge en nav
+        const badge = document.getElementById('chat-nav-badge');
+        if(sinResponder > 0){ badge.textContent=sinResponder; badge.style.display='inline'; }
+        else badge.style.display='none';
+
+        // Agrupar por usuario
+        const convs = {};
+        msgs.forEach(m => {
+          const key = m.usuario_nombre || 'Anónimo';
+          if(!convs[key]) convs[key] = [];
+          convs[key].push(m);
+        });
+
+        const lista = document.getElementById('chat-lista');
+        if(!Object.keys(convs).length){ lista.innerHTML='<div class="empty">No hay mensajes aún</div>'; return; }
+
+        lista.innerHTML = Object.entries(convs).map(([nombre, mensajes]) => {
+          const ultimo = mensajes[0];
+          const sinResp = mensajes.filter(m => !m.respuesta).length;
+          return `<div class="chat-conv-item${conversacionActual===nombre?' active':''}" onclick="abrirConversacion('${nombre.replace(/'/g,"\\'")}')">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1a2240,#2a3455);display:flex;align-items:center;justify-content:center;font-size:11px;color:#c9a84c;font-weight:700;flex-shrink:0">${nombre.substring(0,2).toUpperCase()}</div>
+              <div style="flex:1;min-width:0">
+                <div class="chat-conv-nombre">${nombre}</div>
+                <div class="chat-conv-preview">${ultimo.mensaje.substring(0,40)}...</div>
+              </div>
+              ${sinResp>0?`<span class="chat-conv-badge">${sinResp}</span>`:''}
+            </div>
+          </div>`;
+        }).join('');
+
+        // Reabrir conversación si había una activa
+        if(conversacionActual) abrirConversacion(conversacionActual);
+      } catch(e) { document.getElementById('chat-lista').innerHTML='<div class="empty">Error al cargar</div>'; }
+    }
+
+    function abrirConversacion(nombre) {
+      conversacionActual = nombre;
+      const msgs = todosLosMensajes.filter(m => (m.usuario_nombre||'Anónimo') === nombre);
+
+      // Marcar activo en lista
+      document.querySelectorAll('.chat-conv-item').forEach(el => el.classList.remove('active'));
+      const items = document.querySelectorAll('.chat-conv-item');
+      items.forEach(el => { if(el.querySelector('.chat-conv-nombre')?.textContent === nombre) el.classList.add('active'); });
+
+      const main = document.getElementById('chat-main');
+      main.innerHTML = `
+        <div class="chat-header">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#c8d0e0">${nombre}</div>
+            <div style="font-size:10px;color:#3a4860">${msgs.length} mensaje${msgs.length===1?'':'s'}</div>
+          </div>
+          <button class="btn btn-ghost" onclick="cargarChat()" style="font-size:10px">Actualizar</button>
+        </div>
+        <div class="chat-messages-admin" id="chat-msgs-panel">
+          ${msgs.slice().reverse().map(m => `
+            <div>
+              <div class="chat-msg-usuario">${m.mensaje}<div class="chat-msg-fecha">${m.fecha?m.fecha.substring(0,16):'—'}</div></div>
+              ${m.respuesta?`<div class="chat-msg-admin">⚓ ${m.respuesta}<div class="chat-msg-fecha" style="text-align:right">Admin</div></div>`:''}
+            </div>
+          `).join('')}
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input-admin" type="text" id="resp-input-${msgs[0]?.id}" placeholder="Escribe una respuesta..." onkeydown="if(event.key==='Enter')responderUltimo()">
+          <button class="btn btn-gold" onclick="responderUltimo()">Enviar</button>
+        </div>`;
+
+      // Scroll al final
+      setTimeout(() => {
+        const panel = document.getElementById('chat-msgs-panel');
+        if(panel) panel.scrollTop = panel.scrollHeight;
+      }, 50);
+    }
+
+    async function responderUltimo() {
+      if(!conversacionActual) return;
+      const msgs = todosLosMensajes.filter(m => (m.usuario_nombre||'Anónimo') === conversacionActual);
+      const sinResponder = msgs.filter(m => !m.respuesta);
+      const target = sinResponder.length ? sinResponder[0] : msgs[0];
+      if(!target) return;
+
+      const inputId = `resp-input-${msgs[0]?.id}`;
+      const input = document.getElementById(inputId) || document.querySelector('.chat-input-admin');
+      const texto = input?.value.trim();
+      if(!texto) return;
+
+      try {
+        await fetch('/api/admin/chat/'+target.id+'/responder', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({respuesta:texto})});
+        if(input) input.value='';
+        addLog('info','Respuesta enviada a '+conversacionActual);
+        await cargarChat();
+      } catch(e) { alert('Error al enviar'); }
+    }
+
+    async function marcarTodoLeido() {
+      await fetch('/api/admin/chat/marcar-leido',{method:'POST'});
+      document.getElementById('chat-nav-badge').style.display='none';
+      cargarChat();
+    }
+
+    // ── USUARIOS ──
+    async function cargar() {
+      try {
+        const r=await fetch('/api/admin/usuarios'); usuarios=await r.json(); renderTabla(usuarios);
+        document.getElementById('stat-total').textContent=usuarios.length;
+        document.getElementById('stat-baneados').textContent=usuarios.filter(u=>u.baneado==1).length;
+        document.getElementById('stat-admins').textContent=usuarios.filter(u=>u.rol==='admin').length;
+        document.getElementById('stat-sub').textContent='registrados en total';
+        document.getElementById('dash-usuarios').innerHTML=usuarios.slice(0,4).map(u=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid #0e1428">
+            <div style="width:30px;height:30px;border-radius:50%;background:#1a2240;display:flex;align-items:center;justify-content:center;font-size:11px;color:#c9a84c;font-weight:600">${(u.nombre||u.email||'U').substring(0,2).toUpperCase()}</div>
+            <div style="flex:1"><div style="font-size:12px;color:#c8d0e0">${u.nombre||'—'}</div><div style="font-size:10px;color:#3a4860">${u.email}</div></div>
+            <span class="badge-plan ${u.plan||'free'}">${u.plan||'free'}</span>
+          </div>`).join('');
+      } catch(e) { document.getElementById('tbody').innerHTML='<tr><td colspan="7" class="empty">Error al cargar.</td></tr>'; }
+    }
+
+    function renderTabla(lista) {
+      document.getElementById('tbody').innerHTML=lista.length?lista.map(u=>`
+        <tr id="f${u.id}">
+          <td style="color:#3a4860">#${u.id}</td>
+          <td style="color:#c8d0e0;font-weight:500">${u.nombre||'—'}</td>
+          <td>${u.email}</td>
+          <td><span class="badge-plan ${u.plan||'free'}">${u.plan||'free'}</span></td>
+          <td><select class="badge ${u.rol==='admin'?'admin':'usuario'}" onchange="cambiarRol(${u.id},this.value,this)" style="background:transparent;border:none;cursor:pointer;font-size:10px;padding:3px 8px;border-radius:10px;font-weight:600"><option value="usuario" ${u.rol!=='admin'?'selected':''}>usuario</option><option value="admin" ${u.rol==='admin'?'selected':''}>admin</option></select></td>
+          <td><span class="badge ${u.baneado==1?'baneado':'activo'}" id="est${u.id}">${u.baneado==1?'Baneado':'Activo'}</span></td>
+          <td><div class="btn-actions"><button class="btn ${u.baneado==1?'btn-blue':'btn-red'}" id="bb${u.id}" onclick="ban(${u.id},${u.baneado==1?0:1})">${u.baneado==1?'Desbanear':'Banear'}</button><button class="btn btn-red" onclick="confirmar(${u.id},'${u.nombre||u.email}')">Eliminar</button></div></td>
+        </tr>`).join(''):'<tr><td colspan="7" class="empty">No hay usuarios.</td></tr>';
+    }
+
+    function filtrar(q){renderTabla(usuarios.filter(u=>(u.nombre||'').toLowerCase().includes(q.toLowerCase())||(u.email||'').toLowerCase().includes(q.toLowerCase())));}
+
+    async function ban(id,val) {
+      await fetch('/api/admin/usuarios/'+id+'/banear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({baneado:val})});
+      const u=usuarios.find(u=>u.id===id); u.baneado=val;
+      document.getElementById('est'+id).textContent=val?'Baneado':'Activo';
+      document.getElementById('est'+id).className='badge '+(val?'baneado':'activo');
+      const b=document.getElementById('bb'+id);
+      b.textContent=val?'Desbanear':'Banear'; b.className='btn '+(val?'btn-blue':'btn-red');
+      b.setAttribute('onclick','ban('+id+','+(val?0:1)+')');
+      addLog(val?'danger':'info','Usuario #'+id+' '+(val?'baneado':'desbaneado'));
+      document.getElementById('stat-baneados').textContent=usuarios.filter(u=>u.baneado==1).length;
+    }
+
+    async function cambiarRol(id,rol,el) {
+      await fetch('/api/admin/usuarios/'+id+'/rol',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rol})});
+      usuarios.find(u=>u.id===id).rol=rol; el.className='badge '+(rol==='admin'?'admin':'usuario');
+      document.getElementById('stat-admins').textContent=usuarios.filter(u=>u.rol==='admin').length;
+      addLog('warn','Rol de #'+id+' cambiado a '+rol);
+    }
+
+    let delId=null;
+    function confirmar(id,nombre){delId=id;document.getElementById('modal-nombre').textContent=nombre;document.getElementById('modal-eliminar').classList.add('open');}
+    function cerrarModal(){document.getElementById('modal-eliminar').classList.remove('open');delId=null;}
+    document.getElementById('modal-ok').onclick=async function(){
+      if(!delId) return;
+      await fetch('/api/admin/usuarios/'+delId,{method:'DELETE'});
+      addLog('danger','Usuario #'+delId+' eliminado');
+      usuarios=usuarios.filter(u=>u.id!==delId); renderTabla(usuarios);
+      document.getElementById('stat-total').textContent=usuarios.length; cerrarModal();
+    };
+    document.getElementById('modal-eliminar').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarModal();});
+
+    async function cargarPagos() {
+      try {
+        const res=await fetch('/api/admin/pagos'), pagos=await res.json();
+        const completados=pagos.filter(p=>p.estado==='completado'), pendientes=pagos.filter(p=>p.estado==='pendiente');
+        const recaudado=completados.reduce((s,p)=>s+(parseFloat(p.total)||0),0);
+        document.getElementById('p-total').textContent=pagos.length;
+        document.getElementById('p-completados').textContent=completados.length;
+        document.getElementById('p-pendientes').textContent=pendientes.length;
+        document.getElementById('p-recaudado').textContent=recaudado.toFixed(0)+'€';
+        const tbody=document.getElementById('pagos-tbody');
+        if(!pagos.length){tbody.innerHTML='<tr><td colspan="7" class="empty">No hay pagos.</td></tr>';return;}
+        tbody.innerHTML=pagos.map(p=>`<tr><td style="color:#3a4860">#${p.id}</td><td style="color:#c8d0e0">${p.usuario_nombre||'—'}<br><span style="font-size:10px;color:#3a4860">${p.usuario_email||''}</span></td><td>${p.yacht_nombre||'—'}</td><td>${p.fecha||'—'}</td><td>${p.horas}h</td><td style="color:#c9a84c;font-weight:600">${parseFloat(p.total||0).toLocaleString()}€</td><td><span class="badge ${p.estado==='completado'?'activo':'pendiente'}">${p.estado}</span></td></tr>`).join('');
+      } catch(e){document.getElementById('pagos-tbody').innerHTML='<tr><td colspan="7" class="empty">Error.</td></tr>';}
+    }
+
+    async function cargarSuscripciones() {
+      try {
+        const res=await fetch('/api/admin/suscripciones'), subs=await res.json();
+        const activas=subs.filter(s=>s.estado==='activa');
+        const mrr={marinero:29,capitan:79,elite:199};
+        const mrrTotal=activas.reduce((s,sub)=>s+(mrr[sub.plan]||0),0);
+        document.getElementById('s-total').textContent=subs.length;
+        document.getElementById('s-activas').textContent=activas.length;
+        document.getElementById('s-mrr').textContent=mrrTotal+'€';
+        document.getElementById('s-elite').textContent=activas.filter(s=>s.plan==='elite').length;
+        const dist={marinero:0,capitan:0,elite:0};
+        activas.forEach(s=>{if(dist[s.plan]!==undefined)dist[s.plan]++;});
+        const total=activas.length||1;
+        document.getElementById('planes-dist').innerHTML=activas.length===0?'<div class="empty">Sin suscripciones activas</div>':['marinero','capitan','elite'].map(p=>{const pct=Math.round(dist[p]/total*100);const colores={marinero:'#3a6dd8',capitan:'#c9a84c',elite:'#8a4dd8'};const nombres={marinero:'🔵 Marinero',capitan:'🟡 Capitán',elite:'⚫ Élite'};return`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#c8d0e0;margin-bottom:6px"><span>${nombres[p]}</span><span>${dist[p]} usuarios · ${pct}%</span></div><div style="background:#0e1428;border-radius:4px;height:6px;overflow:hidden"><div style="background:${colores[p]};height:100%;width:${pct}%;border-radius:4px"></div></div></div>`;}).join('');
+        document.getElementById('ingresos-plan').innerHTML=activas.length===0?'<div class="empty">Sin suscripciones activas</div>':['marinero','capitan','elite'].map(p=>{const ing=dist[p]*(mrr[p]||0);return`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #0e1428"><span style="font-size:12px;color:#8a9ab8">${p.charAt(0).toUpperCase()+p.slice(1)}</span><span style="font-family:'Playfair Display',serif;font-size:16px;color:#c9a84c">${ing}€<span style="font-size:10px;color:#3a4860">/mes</span></span></div>`;}).join('')+`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 0"><span style="font-size:12px;color:#c8d0e0;font-weight:600">Total MRR</span><span style="font-family:'Playfair Display',serif;font-size:20px;color:#c9a84c">${mrrTotal}€<span style="font-size:10px;color:#3a4860">/mes</span></span></div>`;
+        const tbody=document.getElementById('sus-tbody');
+        if(!subs.length){tbody.innerHTML='<tr><td colspan="6" class="empty">No hay suscripciones.</td></tr>';return;}
+        tbody.innerHTML=subs.map(s=>`<tr><td style="color:#3a4860">#${s.id}</td><td style="color:#c8d0e0">${s.usuario_nombre||'—'}<br><span style="font-size:10px;color:#3a4860">${s.usuario_email||''}</span></td><td><span class="badge-plan ${s.plan}">${s.plan}</span></td><td><span class="badge ${s.estado==='activa'?'activo':'cancelada'}">${s.estado}</span></td><td>${s.fecha_inicio?s.fecha_inicio.substring(0,10):'—'}</td><td style="color:#2a3455;font-size:10px">${s.stripe_subscription_id?s.stripe_subscription_id.substring(0,18)+'…':'—'}</td></tr>`).join('');
+      } catch(e){document.getElementById('sus-tbody').innerHTML='<tr><td colspan="6" class="empty">Error.</td></tr>';}
+    }
+
+    async function cargarValoraciones() {
+      try {
+        const res=await fetch('/api/admin/valoraciones'), vals=await res.json();
+        const media=vals.length?(vals.reduce((s,v)=>s+v.estrellas,0)/vals.length).toFixed(1):'—';
+        document.getElementById('val-total').textContent=vals.length;
+        document.getElementById('val-media').textContent=vals.length?media+' ★':'—';
+        document.getElementById('val-5').textContent=vals.filter(v=>v.estrellas===5).length;
+        const tbody=document.getElementById('val-tbody');
+        if(!vals.length){tbody.innerHTML='<tr><td colspan="5" class="empty">No hay valoraciones.</td></tr>';return;}
+        tbody.innerHTML=vals.map(v=>`<tr><td style="color:#c8d0e0">${v.usuario_nombre||'—'}<br><span style="font-size:10px;color:#3a4860">${v.usuario_email||''}</span></td><td>Yate #${v.yacht_id}</td><td style="color:#c9a84c;letter-spacing:2px">${'★'.repeat(v.estrellas)}${'☆'.repeat(5-v.estrellas)}</td><td style="color:#8a9ab8;font-size:12px">${v.comentario||'—'}</td><td style="color:#3a4860;font-size:11px">${v.fecha?v.fecha.substring(0,10):'—'}</td></tr>`).join('');
+      } catch(e){document.getElementById('val-tbody').innerHTML='<tr><td colspan="5" class="empty">Error.</td></tr>';}
+    }
+
+    async function cargarCupones() {
+      try {
+        const res=await fetch('/api/admin/cupones'), cupones=await res.json();
+        const tbody=document.getElementById('cupones-tbody');
+        if(!cupones.length){tbody.innerHTML='<tr><td colspan="7" class="empty">No hay cupones.</td></tr>';return;}
+        tbody.innerHTML=cupones.map(c=>`<tr><td style="color:#c9a84c;font-weight:700;letter-spacing:1px">${c.codigo}</td><td style="color:#2a8a5a;font-weight:600">${c.descuento}%</td><td>${c.usos_actual}</td><td>${c.usos_max}</td><td>${c.fecha_expira||'—'}</td><td><span class="badge ${c.activo?'activo':'baneado'}">${c.activo?'Activo':'Inactivo'}</span></td><td>${c.activo?`<button class="btn btn-red" onclick="desactivarCupon(${c.id})">Desactivar</button>`:'—'}</td></tr>`).join('');
+      } catch(e){document.getElementById('cupones-tbody').innerHTML='<tr><td colspan="7" class="empty">Error.</td></tr>';}
+    }
+
+    async function crearCupon() {
+      const codigo=document.getElementById('c-codigo').value.trim(), descuento=document.getElementById('c-descuento').value.trim(), usos=document.getElementById('c-usos').value.trim(), expira=document.getElementById('c-expira').value;
+      const alert=document.getElementById('cupon-alert');
+      if(!codigo||!descuento){alert.style.display='block';alert.style.color='#c94444';alert.textContent='Rellena código y descuento';return;}
+      try {
+        const res=await fetch('/api/admin/cupones',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo,descuento:parseInt(descuento),usos_max:parseInt(usos)||100,fecha_expira:expira||null})});
+        const data=await res.json();
+        if(data.ok){alert.style.display='block';alert.style.color='#2a8a5a';alert.textContent='✓ Cupón creado';['c-codigo','c-descuento','c-usos','c-expira'].forEach(id=>document.getElementById(id).value='');cargarCupones();setTimeout(()=>{alert.style.display='none';},3000);}
+        else{alert.style.display='block';alert.style.color='#c94444';alert.textContent=data.error||'Error';}
+      } catch(e){alert.style.display='block';alert.style.color='#c94444';alert.textContent='Error de conexión';}
+    }
+
+    async function desactivarCupon(id){await fetch('/api/admin/cupones/'+id+'/desactivar',{method:'POST'});cargarCupones();addLog('warn','Cupón #'+id+' desactivado');}
+
+    async function renderDashLogs() {
+      try {
+        const res=await fetch('/api/admin/logs'), logs=await res.json();
+        document.getElementById('dash-logs').innerHTML=logs.slice(0,5).map(l=>`<div class="log-item"><div class="log-dot ${l.tipo}"></div><span class="log-time">${l.fecha?l.fecha.substring(11,16):'—'}</span><span class="log-msg">${l.mensaje}</span></div>`).join('')||'<div class="empty">Sin actividad.</div>';
+      } catch(e){}
+    }
+
+    async function cargarLogsDB() {
+      try {
+        const res=await fetch('/api/admin/logs'), logs=await res.json();
+        const lista=document.getElementById('logs-list');
+        if(!logs.length){lista.innerHTML='<div class="empty">Sin actividad.</div>';return;}
+        lista.innerHTML=logs.map(l=>`<div class="log-item"><div class="log-dot ${l.tipo}"></div><span class="log-time">${l.fecha?l.fecha.substring(11,16):'—'}</span><span class="log-msg">${l.mensaje}</span></div>`).join('');
+      } catch(e){}
+    }
+
+    async function limpiarLogs(){await fetch('/api/admin/logs',{method:'DELETE'});document.getElementById('logs-list').innerHTML='<div class="empty">Sin actividad.</div>';addLog('info','Logs limpiados');}
+
+    function renderVisitas() {
+      const max=Math.max(...visitas.map(v=>v.count));
+      const total=visitas.reduce((s,v)=>s+v.count,0);
+      document.getElementById('v-total').textContent=total;
+      document.getElementById('v-media').textContent=Math.round(total/visitas.length);
+      document.getElementById('v-max').textContent=max;
+      const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+      document.getElementById('visit-grid').innerHTML=visitas.map(v=>{const d=new Date(v.dia+'T12:00:00');return`<div class="visit-bar-wrap"><div class="visit-num">${v.count}</div><div class="visit-bar-outer"><div class="visit-bar-inner" style="height:${Math.round(v.count/max*100)}%"></div></div><div class="visit-day">${dias[d.getDay()]}</div></div>`;}).join('');
+    }
+
+    async function addLog(tipo,msg) {
+      try { await fetch('/api/admin/logs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,mensaje:msg})}); renderDashLogs(); } catch(e){}
+    }
+
+    async function cargarYates() {
+      try {
+        const res=await fetch('/api/yachts?limit=100'), data=await res.json(), yates=data.yachts||data;
+        const tbody=document.getElementById('yates-tbody');
+        tbody.innerHTML=yates.map(y=>`<tr><td style="color:#3a4860">#${y.id}</td><td style="color:#c8d0e0;font-weight:500">${y.name}</td><td>${y.type}</td><td>${y.capacity} pers.</td><td style="color:#c9a84c">${y.pricePerHour.toLocaleString()}€</td><td><div id="galeria-${y.id}" style="display:flex;flex-wrap:wrap;gap:6px;min-width:120px"><span style="font-size:11px;color:#3a4860">Cargando...</span></div></td><td><div style="display:flex;align-items:center;gap:8px"><input type="file" id="file-${y.id}" accept="image/*" style="display:none" onchange="subirImagen(${y.id})"><button class="btn btn-gold" onclick="document.getElementById('file-${y.id}').click()">+ Foto</button><span id="upload-msg-${y.id}" style="font-size:11px;display:none"></span></div></td></tr>`).join('');
+        yates.forEach(y=>cargarImagenesYate(y.id));
+      } catch(e){document.getElementById('yates-tbody').innerHTML='<tr><td colspan="7" class="empty">Error al cargar.</td></tr>';}
+    }
+
+    async function cargarImagenesYate(id) {
+      try {
+        const r=await fetch('/api/yachts/'+id+'/imagenes'), imgs=await r.json();
+        const galeria=document.getElementById('galeria-'+id);
+        if(!imgs.length){galeria.innerHTML='<span style="font-size:11px;color:#3a4860">Sin fotos</span>';return;}
+        galeria.innerHTML=imgs.map(img=>`<div style="position:relative"><img src="${img.url}" style="width:50px;height:36px;object-fit:cover;border-radius:3px;border:1px solid #1a2240"><button onclick="eliminarImagen(${img.id},${id})" style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#c94444;border:none;border-radius:50%;color:white;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1">×</button></div>`).join('');
+      } catch(e){}
+    }
+
+    async function subirImagen(id) {
+      const file=document.getElementById('file-'+id).files[0], msg=document.getElementById('upload-msg-'+id);
+      if(!file) return;
+      msg.style.display='inline';msg.style.color='#c9a84c';msg.textContent='Subiendo...';
+      const formData=new FormData(); formData.append('imagen',file);
+      try {
+        const res=await fetch('/api/admin/yachts/'+id+'/imagen',{method:'POST',body:formData}), data=await res.json();
+        if(data.ok){msg.style.color='#2a8a5a';msg.textContent='✓ Subida';cargarImagenesYate(id);addLog('info','Foto añadida al yate #'+id);setTimeout(()=>{msg.style.display='none';},3000);}
+        else{msg.style.color='#c94444';msg.textContent='✗ Error';}
+      } catch(e){msg.style.color='#c94444';msg.textContent='✗ Error';}
+    }
+
+    async function eliminarImagen(imgId,yateId) {
+      if(!confirm('¿Eliminar esta foto?')) return;
+      try { const res=await fetch('/api/admin/imagenes/'+imgId,{method:'DELETE'}), data=await res.json(); if(data.ok){cargarImagenesYate(yateId);addLog('warn','Foto #'+imgId+' eliminada del yate #'+yateId);} } catch(e){}
+    }
+
+    addLog('info','Panel admin abierto');
+    cargar();
+    renderDashLogs();
+
+    // Actualizar badge de chat cada 30s
+    async function actualizarBadgeChat() {
+      try {
+        const res=await fetch('/api/chat/no-leidos'), data=await res.json();
+        const badge=document.getElementById('chat-nav-badge');
+        if(data.total>0){badge.textContent=data.total;badge.style.display='inline';}
+        else badge.style.display='none';
+      } catch(e){}
+    }
+    actualizarBadgeChat();
+    setInterval(actualizarBadgeChat,30000);
+
+    const ws=new WebSocket('ws://localhost:3000');
+    ws.onopen=()=>console.log('🔌 WebSocket conectado');
+    ws.onmessage=(e)=>{
+      try {
+        const data=JSON.parse(e.data);
+        const notif=document.createElement('div');
+        notif.style.cssText=`position:fixed;bottom:24px;right:24px;background:#06090f;border:1px solid ${data.color||'#c9a84c'};border-radius:10px;padding:16px 20px;z-index:9999;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5);animation:slideIn 0.3s ease;max-width:320px`;
+        notif.innerHTML=`<span style="font-size:24px">${data.icono||'🔔'}</span><div><div style="font-size:12px;font-weight:600;color:${data.color||'#c9a84c'};margin-bottom:2px">${data.tipo==='pago'?'Nuevo pago':data.tipo==='suscripcion'?'Nueva suscripción':data.tipo==='chat'?'Nuevo mensaje chat':'Notificación'}</div><div style="font-size:13px;color:#c8d0e0">${data.mensaje}</div><div style="font-size:10px;color:#3a4860;margin-top:4px">${data.fecha}</div></div>`;
+        document.body.appendChild(notif);
+        if(data.tipo==='chat') { actualizarBadgeChat(); addLog('info',data.mensaje); }
+        else addLog(data.tipo==='pago'?'info':'warn',data.mensaje);
+        setTimeout(()=>notif.style.opacity='0',5500);
+        setTimeout(()=>notif.remove(),6000);
+      } catch(err){}
+    };
+    ws.onerror=()=>console.log('WebSocket no disponible');
+
+    const style=document.createElement('style');
+    style.textContent='@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}';
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

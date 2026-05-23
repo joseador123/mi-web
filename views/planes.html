@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÁUTICA ELITE — Planes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#e8e0d0;min-height:100vh}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,15,30,0.95);border-bottom:1px solid rgba(201,168,76,0.15);backdrop-filter:blur(8px)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#c9a84c;text-decoration:none;letter-spacing:0.08em}
+    .nav-logo span{color:#f8f7f4;font-style:italic}
+    .nav-right{display:flex;align-items:center;gap:24px}
+    .nav-right a{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#94a3b8;text-decoration:none;transition:color 0.3s}
+    .nav-right a:hover{color:#c9a84c}
+    .nav-right a.danger{color:#c94444}
+    .main{padding:120px 60px 80px;max-width:1100px;margin:0 auto}
+    .page-header{text-align:center;margin-bottom:64px}
+    .page-eyebrow{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#c9a84c;margin-bottom:16px}
+    .page-title{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px}
+    .page-title em{font-style:italic;color:#c9a84c}
+    .page-sub{font-size:14px;color:#4a5880;max-width:500px;margin:0 auto;line-height:1.7}
+    .plan-actual-banner{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:12px 20px;text-align:center;margin-bottom:40px;font-size:13px;color:#c9a84c;display:none}
+    .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .plan{background:#06090f;border:1px solid #1a2240;border-radius:12px;overflow:hidden;position:relative;transition:border-color 0.3s}
+    .plan:hover{border-color:#2a3a60}
+    .plan.destacado{border-color:#c9a84c}
+    .plan-badge{position:absolute;top:16px;right:16px;background:#c9a84c;color:#0a0f1e;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px}
+    .plan-header{padding:32px 28px 24px}
+    .plan-icon{font-size:28px;margin-bottom:16px}
+    .plan-nombre{font-family:'Playfair Display',serif;font-size:22px;color:#e8e0d0;margin-bottom:8px}
+    .plan-precio{display:flex;align-items:baseline;gap:4px;margin-bottom:4px}
+    .plan-precio-val{font-family:'Playfair Display',serif;font-size:42px;color:#c9a84c}
+    .plan-precio-mes{font-size:13px;color:#4a5880}
+    .plan-descuento{font-size:12px;color:#2a8a5a;margin-bottom:16px;font-weight:500}
+    .plan-desc{font-size:13px;color:#4a5880;line-height:1.6}
+    .plan-body{padding:0 28px 28px}
+    .plan-divider{height:1px;background:#1a2240;margin-bottom:20px}
+    .plan-feature{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:#8a9ab8}
+    .plan-feature .check{color:#c9a84c;font-size:14px;flex-shrink:0}
+    .plan-feature .cross{color:#2a3455;font-size:14px;flex-shrink:0}
+    .btn-plan{width:100%;padding:12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;transition:all 0.2s;border:none;margin-top:20px}
+    .btn-plan-gold{background:#c9a84c;color:#0a0f1e}
+    .btn-plan-gold:hover{background:#d4b55c}
+    .btn-plan-outline{background:transparent;color:#c9a84c;border:1px solid #c9a84c}
+    .btn-plan-outline:hover{background:rgba(201,168,76,0.1)}
+    .btn-plan-ghost{background:transparent;color:#3a4860;border:1px solid #1a2240;cursor:default}
+    .btn-plan:disabled{opacity:0.5;cursor:not-allowed}
+    .plan-actual-tag{display:inline-block;background:rgba(42,138,90,0.15);color:#2a8a5a;border:1px solid rgba(42,138,90,0.3);border-radius:20px;font-size:11px;padding:3px 12px;margin-top:12px;font-weight:600}
+    .garantia{text-align:center;margin-top:48px;color:#2a3455;font-size:12px}
+    .faq{margin-top:64px}
+    .faq-title{font-family:'Playfair Display',serif;font-size:28px;text-align:center;margin-bottom:32px;color:#c9a84c;font-style:italic}
+    .faq-item{border-bottom:1px solid #1a2240;padding:20px 0}
+    .faq-q{font-size:14px;color:#c8d0e0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .faq-a{font-size:13px;color:#4a5880;line-height:1.7;margin-top:12px;display:none}
+    .faq-item.open .faq-a{display:block}
+    .faq-item.open .faq-arrow{transform:rotate(180deg)}
+    .faq-arrow{transition:transform 0.2s;color:#c9a84c}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard" class="nav-logo">NAUTICA <span>Elite</span></a>
+    <div class="nav-right">
+      <a href="/dashboard">Flota</a>
+      <a href="/planes" style="color:#c9a84c">Planes</a>
+      <a href="/perfil">Mi cuenta</a>
+      <a href="/logout" class="danger">Salir</a>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="page-header">
+      <div class="page-eyebrow">Membresía exclusiva</div>
+      <h1 class="page-title">Elige tu <em>Plan</em></h1>
+      <p class="page-sub">Accede a descuentos exclusivos, reserva prioritaria y yates VIP con nuestra membresía mensual.</p>
+    </div>
+
+    <div class="plan-actual-banner" id="banner-plan"></div>
+
+    <div class="planes">
+
+      <!-- MARINERO -->
+      <div class="plan" id="plan-marinero">
+        <div class="plan-header">
+          <div class="plan-icon">🔵</div>
+          <div class="plan-nombre">Marinero</div>
+          <div class="plan-precio"><span class="plan-precio-val">29€</span><span class="plan-precio-mes">/mes</span></div>
+          <div class="plan-descuento">✓ 5% descuento en reservas</div>
+          <div class="plan-desc">Perfecto para empezar a navegar con ventajas.</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><span class="check">✓</span> 5% descuento en todas las reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Acceso a toda la flota</div>
+          <div class="plan-feature"><span class="check">✓</span> Historial de reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Soporte por email</div>
+          <div class="plan-feature"><span class="cross">✗</span> Reserva prioritaria</div>
+          <div class="plan-feature"><span class="cross">✗</span> Yates VIP exclusivos</div>
+          <div class="plan-feature"><span class="cross">✗</span> Patrón incluido</div>
+          <button class="btn-plan btn-plan-outline" id="btn-marinero" onclick="suscribirse('marinero')">Empezar ahora</button>
+        </div>
+      </div>
+
+      <!-- CAPITÁN -->
+      <div class="plan destacado" id="plan-capitan">
+        <div class="plan-badge">MÁS POPULAR</div>
+        <div class="plan-header">
+          <div class="plan-icon">🟡</div>
+          <div class="plan-nombre">Capitán</div>
+          <div class="plan-precio"><span class="plan-precio-val">79€</span><span class="plan-precio-mes">/mes</span></div>
+          <div class="plan-descuento">✓ 15% descuento en reservas</div>
+          <div class="plan-desc">El favorito de nuestros clientes habituales.</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><span class="check">✓</span> 15% descuento en todas las reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Acceso a toda la flota</div>
+          <div class="plan-feature"><span class="check">✓</span> Historial de reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Soporte prioritario</div>
+          <div class="plan-feature"><span class="check">✓</span> Reserva prioritaria</div>
+          <div class="plan-feature"><span class="cross">✗</span> Yates VIP exclusivos</div>
+          <div class="plan-feature"><span class="cross">✗</span> Patrón incluido</div>
+          <button class="btn-plan btn-plan-gold" id="btn-capitan" onclick="suscribirse('capitan')">Empezar ahora</button>
+        </div>
+      </div>
+
+      <!-- ÉLITE -->
+      <div class="plan" id="plan-elite">
+        <div class="plan-header">
+          <div class="plan-icon">⚫</div>
+          <div class="plan-nombre">Élite</div>
+          <div class="plan-precio"><span class="plan-precio-val">199€</span><span class="plan-precio-mes">/mes</span></div>
+          <div class="plan-descuento">✓ 25% descuento en reservas</div>
+          <div class="plan-desc">La experiencia náutica más exclusiva del Mediterráneo.</div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><span class="check">✓</span> 25% descuento en todas las reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Acceso a toda la flota</div>
+          <div class="plan-feature"><span class="check">✓</span> Historial de reservas</div>
+          <div class="plan-feature"><span class="check">✓</span> Soporte VIP 24/7</div>
+          <div class="plan-feature"><span class="check">✓</span> Reserva prioritaria</div>
+          <div class="plan-feature"><span class="check">✓</span> Yates VIP exclusivos</div>
+          <div class="plan-feature"><span class="check">✓</span> Patrón incluido</div>
+          <button class="btn-plan btn-plan-outline" id="btn-elite" onclick="suscribirse('elite')">Empezar ahora</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="garantia">🔒 Pago seguro con Stripe · Cancela cuando quieras · Sin permanencia</div>
+
+    <div class="faq">
+      <div class="faq-title">Preguntas frecuentes</div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar mi suscripción en cualquier momento? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Sí, puedes cancelar cuando quieras desde tu perfil. No hay permanencia ni penalizaciones.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Cuándo se aplica el descuento? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">El descuento se aplica automáticamente en el momento de la reserva, antes de pasar por Stripe. Lo verás reflejado en el precio final.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Puedo cambiar de plan? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Sí, puedes subir o bajar de plan en cualquier momento. El cambio se aplica al siguiente ciclo de facturación.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Cómo se cobra la suscripción? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Se cobra mensualmente con tu tarjeta a través de Stripe, de forma segura y automática.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let planActual = 'free';
+
+    async function cargarPlan() {
+      try {
+        const res = await fetch('/api/mi-plan');
+        const data = await res.json();
+        planActual = data.plan || 'free';
+
+        if (planActual !== 'free') {
+          const nombres = { marinero: 'Marinero', capitan: 'Capitán', elite: 'Élite' };
+          const descuentos = { marinero: '5%', capitan: '15%', elite: '25%' };
+          const banner = document.getElementById('banner-plan');
+          banner.style.display = 'block';
+          banner.textContent = `✓ Tu plan actual es ${nombres[planActual]} — Tienes un ${descuentos[planActual]} de descuento en todas tus reservas`;
+        }
+
+        // Marcar botón del plan actual
+        ['marinero', 'capitan', 'elite'].forEach(p => {
+          const btn = document.getElementById('btn-' + p);
+          if (p === planActual) {
+            btn.textContent = 'Plan actual';
+            btn.className = 'btn-plan btn-plan-ghost';
+            btn.disabled = true;
+            const planDiv = document.getElementById('plan-' + p);
+            const tag = document.createElement('div');
+            tag.className = 'plan-actual-tag';
+            tag.textContent = '✓ Tu plan actual';
+            planDiv.querySelector('.plan-body').appendChild(tag);
+          }
+        });
+      } catch(e) {}
+    }
+
+    async function suscribirse(plan) {
+      const btn = document.getElementById('btn-' + plan);
+      btn.textContent = 'Redirigiendo...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/stripe/suscripcion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan })
+        });
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          alert('Error: ' + (data.error || 'No se pudo crear la suscripción'));
+          btn.textContent = 'Empezar ahora';
+          btn.disabled = false;
+        }
+      } catch(e) {
+        alert('Error de conexión');
+        btn.textContent = 'Empezar ahora';
+        btn.disabled = false;
+      }
+    }
+
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    cargarPlan();
+  </script>
+</body>
+</html>

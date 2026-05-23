@@ -1,0 +1,52 @@
+const express = require('express');
+const path = require('path');
+const verificarToken = require('../middleware/auth');
+const db = require('../database');
+
+const router = express.Router();
+
+// Dashboard principal
+router.get('/dashboard', verificarToken, (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/yachts.html'));
+});
+
+// Panel admin
+router.get('/admin', verificarToken, (req, res) => {
+  res.sendFile(path.join(__dirname, '../views/admin.html'));
+});
+
+// GET usuarios
+router.get('/api/admin/usuarios', verificarToken, (req, res) => {
+  db.all('SELECT id, nombre, email, rol, baneado FROM usuarios', [], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows);
+  });
+});
+
+// Banear / desbanear
+router.post('/api/admin/usuarios/:id/banear', verificarToken, (req, res) => {
+  const { baneado } = req.body;
+  db.run('UPDATE usuarios SET baneado = ? WHERE id = ?', [baneado ? 1 : 0, req.params.id], (err) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ ok: true });
+  });
+});
+
+// Eliminar usuario
+router.delete('/api/admin/usuarios/:id', verificarToken, (req, res) => {
+  db.run('DELETE FROM usuarios WHERE id = ?', [req.params.id], (err) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ ok: true });
+  });
+});
+
+// Cambiar rol
+router.post('/api/admin/usuarios/:id/rol', verificarToken, (req, res) => {
+  const { rol } = req.body;
+  db.run('UPDATE usuarios SET rol = ? WHERE id = ?', [rol, req.params.id], (err) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ ok: true });
+  });
+});
+
+module.exports = router;

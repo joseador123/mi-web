@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÁUTICA ELITE — Página no encontrada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#e8e0d0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(14,165,233,0.06) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(201,168,76,0.05) 0%,transparent 50%)}
+    .waves{position:fixed;bottom:0;left:0;right:0;height:35%;overflow:hidden;opacity:0.12}
+    .wave{position:absolute;bottom:0;width:200%;animation:waveMove 10s ease-in-out infinite}
+    .wave2{animation-duration:14s;animation-direction:reverse;animation-delay:-5s;opacity:0.6}
+    @keyframes waveMove{0%,100%{transform:translateX(0)}50%{transform:translateX(-25%)}}
+    .container{position:relative;text-align:center;padding:40px;z-index:2}
+    .anchor{font-size:80px;margin-bottom:24px;display:block;animation:float 3s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .code{font-family:'Playfair Display',serif;font-size:120px;font-weight:900;color:rgba(201,168,76,0.15);line-height:1;margin-bottom:-20px;letter-spacing:-4px}
+    .title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#e8e0d0;margin-bottom:12px}
+    .title em{font-style:italic;color:#c9a84c}
+    .desc{font-size:14px;color:#4a5880;line-height:1.7;max-width:380px;margin:0 auto 36px}
+    .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-gold{background:#c9a84c;color:#0a0f1e;border:none;padding:13px 28px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
+    .btn-gold:hover{background:#d4b55c}
+    .btn-ghost{background:transparent;color:#6a7a9a;border:1px solid #1a2240;padding:13px 28px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
+    .btn-ghost:hover{border-color:#c9a84c;color:#c9a84c}
+    .divider{width:40px;height:1px;background:#c9a84c;margin:28px auto}
+    .coords{font-size:11px;color:#2a3455;letter-spacing:2px}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="waves">
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#0ea5e9" d="M0,160L48,144C96,128,192,96,288,101.3C384,107,480,149,576,165.3C672,181,768,171,864,149.3C960,128,1056,96,1152,85.3C1248,75,1344,85,1392,90.7L1440,96L1440,320L0,320Z"/>
+    </svg>
+    <svg class="wave wave2" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#c9a84c" d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,213.3C840,203,960,149,1080,138.7C1200,128,1320,160,1380,176L1440,192L1440,320L0,320Z"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="code">404</div>
+    <span class="anchor">⚓</span>
+    <h1 class="title">Aguas <em>desconocidas</em></h1>
+    <p class="desc">Parece que esta página se perdió en el Mediterráneo. El destino que buscas no existe o ha sido movido a otro puerto.</p>
+    <div class="btns">
+      <a href="/dashboard" class="btn-gold">Volver a la flota</a>
+      <a href="/perfil" class="btn-ghost">Mi cuenta</a>
+    </div>
+    <div class="divider"></div>
+    <div class="coords">36°28'N · 4°42'W · PUERTO BANÚS, MARBELLA</div>
+  </div>
+</body>
+</html>

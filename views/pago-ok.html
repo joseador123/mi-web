@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÁUTICA ELITE — Pago confirmado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#e8e0d0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+    .container{max-width:520px;padding:40px;width:100%}
+    .icon{font-size:80px;margin-bottom:24px;animation:bounceIn 0.6s ease}
+    @keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+    h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:#c9a84c;margin-bottom:16px}
+    .ref{font-size:13px;color:#4a5880;letter-spacing:0.15em;margin-bottom:12px}
+    .info{font-size:15px;color:#94a3b8;line-height:1.7;margin-bottom:32px}
+    .details{background:#06090f;border:1px solid #1a2240;border-radius:10px;padding:24px;margin-bottom:32px;text-align:left}
+    .detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #0e1428;font-size:13px}
+    .detail-row:last-child{border-bottom:none;font-size:16px;font-weight:600;color:#c9a84c;padding-top:16px;margin-top:8px;border-top:1px solid #1a2240}
+    .detail-label{color:#4a5880}
+    .detail-val{color:#c8d0e0}
+    .btn{display:inline-block;padding:14px 32px;background:#c9a84c;color:#0a0f1e;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background 0.2s;margin:0 8px}
+    .btn:hover{background:#d4b55c}
+    .btn-ghost{background:transparent;color:#6a7a9a;border:1px solid #1a2240}
+    .btn-ghost:hover{border-color:#c9a84c;color:#c9a84c;background:transparent}
+
+    /* VALORACIÓN */
+    .valoracion-card{background:#06090f;border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:28px;margin-bottom:28px;text-align:left}
+    .valoracion-title{font-family:'Playfair Display',serif;font-size:18px;color:#c9a84c;font-style:italic;margin-bottom:6px}
+    .valoracion-sub{font-size:12px;color:#4a5880;margin-bottom:20px}
+    .estrellas{display:flex;gap:8px;margin-bottom:16px}
+    .estrella{font-size:32px;cursor:pointer;transition:transform 0.15s;filter:grayscale(1);opacity:0.4;user-select:none}
+    .estrella:hover,.estrella.activa{filter:grayscale(0);opacity:1;transform:scale(1.15)}
+    .comentario-input{width:100%;background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:10px 14px;border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:80px;transition:border-color 0.2s}
+    .comentario-input:focus{border-color:#c9a84c}
+    .comentario-input::placeholder{color:#3a4860}
+    .btn-valorar{width:100%;margin-top:14px;padding:12px;background:#c9a84c;color:#0a0f1e;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;transition:background 0.2s}
+    .btn-valorar:hover{background:#d4b55c}
+    .valoracion-ok{text-align:center;padding:20px 0;color:#2a8a5a;font-size:14px}
+    .valoracion-ok span{font-size:32px;display:block;margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">⚓</div>
+    <h1>¡Reserva Confirmada!</h1>
+    <div class="ref" id="ref">Verificando pago...</div>
+    <div class="details" id="details" style="display:none">
+      <div class="detail-row"><span class="detail-label">Embarcación</span><span class="detail-val" id="d-yacht">—</span></div>
+      <div class="detail-row"><span class="detail-label">Fecha</span><span class="detail-val" id="d-fecha">—</span></div>
+      <div class="detail-row"><span class="detail-label">Horas</span><span class="detail-val" id="d-horas">—</span></div>
+      <div class="detail-row"><span class="detail-label">Cliente</span><span class="detail-val" id="d-nombre">—</span></div>
+      <div class="detail-row"><span class="detail-label">Total pagado</span><span class="detail-val" id="d-total">—</span></div>
+    </div>
+
+    <!-- VALORACIÓN -->
+    <div class="valoracion-card" id="valoracion-card" style="display:none">
+      <div class="valoracion-title">¿Cómo fue tu experiencia?</div>
+      <div class="valoracion-sub">Tu opinión ayuda a otros navegantes a elegir su yate perfecto</div>
+      <div class="estrellas" id="estrellas">
+        <span class="estrella" data-val="1">★</span>
+        <span class="estrella" data-val="2">★</span>
+        <span class="estrella" data-val="3">★</span>
+        <span class="estrella" data-val="4">★</span>
+        <span class="estrella" data-val="5">★</span>
+      </div>
+      <textarea class="comentario-input" id="comentario" placeholder="Cuéntanos cómo fue tu experiencia a bordo..."></textarea>
+      <button class="btn-valorar" id="btn-valorar" onclick="enviarValoracion()" disabled>Selecciona una puntuación</button>
+    </div>
+
+    <p class="info">Tu aventura en el mar está confirmada. Recibirás todos los detalles próximamente.</p>
+    <div>
+      <a href="/dashboard" class="btn">Ver la flota</a>
+      <a href="/perfil" class="btn btn-ghost">Mi cuenta</a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id');
+    let estrellasSeleccionadas = 0;
+    let yachtId = null;
+
+    // Lógica de estrellas
+    document.querySelectorAll('.estrella').forEach(el => {
+      el.addEventListener('click', () => {
+        estrellasSeleccionadas = parseInt(el.dataset.val);
+        document.querySelectorAll('.estrella').forEach((e, i) => {
+          e.classList.toggle('activa', i < estrellasSeleccionadas);
+        });
+        const btn = document.getElementById('btn-valorar');
+        btn.disabled = false;
+        btn.textContent = `Enviar valoración (${estrellasSeleccionadas} ★)`;
+      });
+      el.addEventListener('mouseover', () => {
+        const val = parseInt(el.dataset.val);
+        document.querySelectorAll('.estrella').forEach((e, i) => {
+          e.style.filter = i < val ? 'grayscale(0)' : 'grayscale(1)';
+          e.style.opacity = i < val ? '1' : '0.4';
+        });
+      });
+      el.addEventListener('mouseout', () => {
+        document.querySelectorAll('.estrella').forEach((e, i) => {
+          e.style.filter = i < estrellasSeleccionadas ? 'grayscale(0)' : 'grayscale(1)';
+          e.style.opacity = i < estrellasSeleccionadas ? '1' : '0.4';
+        });
+      });
+    });
+
+    async function enviarValoracion() {
+      if (!estrellasSeleccionadas || !yachtId) return;
+      const comentario = document.getElementById('comentario').value.trim();
+      const btn = document.getElementById('btn-valorar');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/valoraciones', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ yachtId, estrellas: estrellasSeleccionadas, comentario, sessionId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('valoracion-card').innerHTML = `
+            <div class="valoracion-ok">
+              <span>🌟</span>
+              <strong>¡Gracias por tu valoración!</strong>
+              <p style="font-size:13px;color:#4a5880;margin-top:8px">Tu opinión ayuda a mejorar la experiencia de todos.</p>
+            </div>`;
+        } else {
+          btn.textContent = 'Error — inténtalo de nuevo';
+          btn.disabled = false;
+        }
+      } catch(e) {
+        btn.textContent = 'Error de conexión';
+        btn.disabled = false;
+      }
+    }
+
+    async function verificar() {
+      if (!sessionId) { document.getElementById('ref').textContent = 'Pago no encontrado'; return; }
+      try {
+        const res = await fetch('/api/stripe/verificar/' + sessionId);
+        const data = await res.json();
+        if (data.ok) {
+          const meta = data.session.metadata;
+          yachtId = meta.yachtId;
+          document.getElementById('ref').textContent = 'Ref: ' + sessionId.substring(0,20).toUpperCase();
+          document.getElementById('d-yacht').textContent = meta.nombre_yacht || '—';
+          document.getElementById('d-fecha').textContent = meta.date || '—';
+          document.getElementById('d-horas').textContent = (meta.hours || '—') + 'h';
+          document.getElementById('d-nombre').textContent = meta.nombre || '—';
+          document.getElementById('d-total').textContent = data.session.amount_total ? (data.session.amount_total / 100).toLocaleString() + '€' : '—';
+          document.getElementById('details').style.display = 'block';
+          document.getElementById('valoracion-card').style.display = 'block';
+        } else {
+          document.getElementById('ref').textContent = 'Pago pendiente de confirmación';
+        }
+      } catch(e) {
+        document.getElementById('ref').textContent = 'Pago procesado correctamente';
+      }
+    }
+
+    verificar();
+  </script>
+</body>
+</html>

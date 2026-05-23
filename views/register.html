@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÁUTICA ELITE — Registro</title>
+  <meta name="description" content="Crea tu cuenta en Náutica Elite y accede a la flota de yates más exclusiva del Mediterráneo.">
+<meta property="og:title" content="NÁUTICA ELITE — Registro">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#e8e0d0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 30% 50%,rgba(14,165,233,0.06) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(201,168,76,0.05) 0%,transparent 50%)}
+    .container{position:relative;z-index:1;width:100%;max-width:440px;padding:40px}
+    .logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#c9a84c;text-align:center;margin-bottom:8px;letter-spacing:0.08em}
+    .logo span{color:#f8f7f4;font-style:italic}
+    .subtitle{text-align:center;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#3a4860;margin-bottom:40px}
+    .card{background:#06090f;border:1px solid #1a2240;border-radius:12px;padding:36px}
+    .card-title{font-family:'Playfair Display',serif;font-size:24px;color:#e8e0d0;margin-bottom:4px}
+    .card-sub{font-size:13px;color:#4a5880;margin-bottom:28px}
+    .form-group{margin-bottom:18px}
+    .form-label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#4a5880;margin-bottom:8px}
+    .form-input{width:100%;background:#0e1428;border:1px solid #1a2240;color:#e8e0d0;padding:12px 16px;border-radius:6px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+    .form-input:focus{border-color:#c9a84c}
+    .form-input::placeholder{color:#2a3455}
+    .btn{width:100%;padding:14px;background:#c9a84c;color:#0a0f1e;border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;transition:background 0.2s;margin-top:8px}
+    .btn:hover{background:#d4b55c}
+    .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#2a3455;font-size:12px}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:#1a2240}
+    .login-link{text-align:center;font-size:13px;color:#4a5880}
+    .login-link a{color:#c9a84c;text-decoration:none;font-weight:500}
+    .login-link a:hover{text-decoration:underline}
+    .error{background:rgba(201,68,68,0.1);border:1px solid rgba(201,68,68,0.3);color:#c94444;padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:16px;display:none}
+    .waves{position:fixed;bottom:0;left:0;right:0;height:30%;overflow:hidden;opacity:0.06;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="waves">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <path fill="#c9a84c" d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,213.3C840,203,960,149,1080,138.7C1200,128,1320,160,1380,176L1440,192L1440,320L0,320Z"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="logo">NAUTICA <span>Elite</span></div>
+    <div class="subtitle">Puerto Banús · Marbella</div>
+
+    <div class="card">
+      <div class="card-title">Crear cuenta</div>
+      <div class="card-sub">Únete a la experiencia náutica más exclusiva</div>
+
+      <div class="error" id="error-msg"></div>
+
+      <form method="POST" action="/register" onsubmit="return validar()">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input class="form-input" type="text" name="nombre" placeholder="Capitán García" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input class="form-input" type="password" name="password" id="pass1" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmar contraseña</label>
+          <input class="form-input" type="password" id="pass2" placeholder="Repite tu contraseña" required>
+        </div>
+        <button class="btn" type="submit">Crear cuenta</button>
+      </form>
+
+      <div class="divider">o</div>
+      <div class="login-link">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></div>
+    </div>
+  </div>
+
+  <script>
+    function validar() {
+      const p1 = document.getElementById('pass1').value;
+      const p2 = document.getElementById('pass2').value;
+      const err = document.getElementById('error-msg');
+      if (p1.length < 6) {
+        err.textContent = 'La contraseña debe tener al menos 6 caracteres';
+        err.style.display = 'block';
+        return false;
+      }
+      if (p1 !== p2) {
+        err.textContent = 'Las contraseñas no coinciden';
+        err.style.display = 'block';
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

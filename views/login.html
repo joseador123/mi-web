@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAUTICA ELITE — Acceso</title>
+  <meta name="description" content="Accede a tu cuenta de Náutica Elite y gestiona tus reservas de yates de lujo.">
+<meta property="og:title" content="NÁUTICA ELITE — Iniciar sesión">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0f1e;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: #c9a84c;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1.5px solid #c9a84c;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.15s ease;
+    }
+
+    /* LEFT PANEL */
+    .left {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .left-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 50%, rgba(14,165,233,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 70% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        linear-gradient(160deg, #071020 0%, #0d1a2e 50%, #040d18 100%);
+    }
+
+    /* Animated waves on left */
+    .waves {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35%;
+      overflow: hidden;
+    }
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+    }
+    .wave1 { animation: waveMove 8s ease-in-out infinite; opacity: 0.12; }
+    .wave2 { animation: waveMove 12s ease-in-out infinite reverse; opacity: 0.07; animation-delay: -4s; }
+
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-25%); }
+    }
+
+    /* Particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particle {
+      position: absolute;
+      background: #c9a84c;
+      border-radius: 50%;
+      animation: floatUp var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.2; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    .left-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px;
+      color: #f8f7f4;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: #c9a84c;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .brand span { color: #f8f7f4; font-style: italic; }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 60px;
+    }
+
+    .left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .left-title em { font-style: italic; color: #c9a84c; display: block; }
+
+    .left-desc {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.7;
+      max-width: 380px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+    }
+
+    .left-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+    }
+    .lst {
+      text-align: center;
+    }
+    .lst-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #c9a84c;
+    }
+    .lst-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Floating yacht illustration */
+    .yacht-illustration {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.15;
+      animation: yachtFloat 6s ease-in-out infinite;
+    }
+    @keyframes yachtFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-12px); }
+    }
+
+    /* RIGHT PANEL */
+    .right {
+      width: 480px;
+      min-width: 480px;
+      background: #0f172a;
+      border-left: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+    }
+
+    .right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse 100% 60% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .form-container { width: 100%; position: relative; z-index: 1; }
+
+    .form-header { margin-bottom: 40px; }
+
+    .form-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .form-eyebrow::before { content: ''; width: 24px; height: 1px; background: #c9a84c; }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8f7f4;
+      margin-bottom: 8px;
+    }
+    .form-title em { font-style: italic; color: #c9a84c; }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 300;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,0.15);
+    }
+    .divider span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: #f8f7f4;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+    input::placeholder { color: #334155; }
+    input:focus {
+      border-color: #c9a84c;
+      background: rgba(201,168,76,0.04);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.06);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 17px;
+      background: #c9a84c;
+      color: #0a0f1e;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+    .btn-submit:hover::after { width: 300px; height: 300px; }
+    .btn-submit:hover {
+      background: #e8c97a;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+    }
+
+    .form-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: #334155;
+    }
+    .form-footer a {
+      color: #c9a84c;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .form-footer a:hover { color: #e8c97a; }
+
+    .error-msg {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      color: #fca5a5;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* Bottom decoration */
+    .right-deco {
+      position: absolute;
+      bottom: 30px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: #1e293b;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-container { animation: fadeUp 0.6s ease forwards; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-bg"></div>
+    <div class="waves">
+      <svg class="wave wave1" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#0ea5e9" d="M0,60L48,54C96,48,192,36,288,38C384,40,480,56,576,62C672,68,768,64,864,56C960,48,1056,36,1152,32C1248,28,1344,32,1392,34L1440,36L1440,120L0,120Z"/>
+      </svg>
+      <svg class="wave wave2" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#c9a84c" d="M0,84L60,80C120,76,240,68,360,70C480,72,600,84,720,80C840,76,960,56,1080,52C1200,48,1320,60,1380,66L1440,72L1440,120L0,120Z"/>
+      </svg>
+    </div>
+    <div class="particles" id="particles"></div>
+
+    <div class="left-content">
+      <div class="brand">NAUTICA <span>Elite</span></div>
+      <div class="brand-sub">Experiencias náuticas exclusivas</div>
+
+      <h2 class="left-title">
+        Tu aventura<br>en el mar te<br><em>espera</em>
+      </h2>
+
+      <p class="left-desc">
+        Accede a la flota de yates de lujo más exclusiva del Mediterráneo. 16 embarcaciones premium listas para zarpar.
+      </p>
+
+      <div class="left-stats">
+        <div class="lst">
+          <div class="lst-num">16</div>
+          <div class="lst-label">Yates</div>
+        </div>
+        <div class="lst">
+          <div class="lst-num">2.4K</div>
+          <div class="lst-label">Travesías</div>
+        </div>
+        <div class="lst">
+          <div class="lst-num">98%</div>
+          <div class="lst-label">Satisfacción</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="form-eyebrow">Portal exclusivo</div>
+        <h1 class="form-title">Bienvenido de <em>vuelta</em></h1>
+        <p class="form-subtitle">Accede con tu cuenta para gestionar reservas</p>
+      </div>
+
+      <div class="divider"><span>Iniciar sesión</span></div>
+
+      <div class="error-msg" id="errorMsg">Email o contraseña incorrectos</div>
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-submit">Acceder a la flota</button>
+      </form>
+
+      <div class="form-footer">
+        ¿No tienes cuenta? <a href="/register">Regístrate gratis</a>
+      </div>
+      <div class="form-footer" style="margin-top:12px">
+        <a href="/forgot-password">¿Olvidaste tu contraseña?</a>
+      </div>
+    </div>
+
+    <div class="right-deco">Puerto Banús · Marbella · España</div>
+  </div>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 5 + 'px';
+      cursor.style.top = my - 5 + 'px';
+    });
+    function animateCursor() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      cursorRing.style.left = rx - 16 + 'px';
+      cursorRing.style.top = ry - 16 + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Particles
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `left:${Math.random()*100}%;top:${30+Math.random()*70}%;width:${Math.random()>0.7?3:2}px;height:${Math.random()>0.7?3:2}px;--dur:${3+Math.random()*5}s;--delay:${Math.random()*4}s;`;
+      pc.appendChild(p);
+    }
+  </script>
+</body>
+</html>
